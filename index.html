@@ -3,40 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Gujjudesign is an interactive atlas of 62 Gujarat art, craft, textile, architecture, performance, and ritual traditions with reusable AI design prompts." />
-  <title>Gujjudesign — Gujarat Art Styles Atlas</title>
+  <meta name="description" content="Gujjudesign is an immersive dark-gallery atlas of 62 Gujarat art, craft, textile, architecture, performance, and ritual traditions with reusable AI design prompts." />
+  <title>Gujjudesign — Dark Gallery Craft Atlas</title>
   <style>
     :root {
-      --cream: #f8f0e3;
-      --paper: #fffaf1;
-      --paper-soft: rgba(255,250,241,.74);
-      --ink: #231411;
-      --muted: #765f52;
-      --vermilion: #a12f2b;
-      --saffron: #c98b00;
-      --indigo: #173f5f;
-      --mahogany: #4f2019;
-      --line: rgba(79,32,25,.14);
-      --shadow: 0 24px 70px rgba(67,38,22,.14);
-      --shadow-strong: 0 30px 120px rgba(34,18,12,.22);
-      --radius-lg: 32px;
-      --radius-md: 22px;
-      --radius-sm: 14px;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --night: #070706;
+      --charcoal: #11100e;
+      --charcoal-2: #181511;
+      --text: #fff4df;
+      --muted: #b7a48a;
+      --dim: #766954;
+      --line: rgba(255, 244, 223, .14);
+      --line-strong: rgba(255, 244, 223, .24);
+      --gold: #f1b94f;
+      --saffron: #ff8c32;
+      --red: #cf3b30;
+      --indigo: #2f64a3;
+      --jade: #46a477;
+      --violet: #8b5cf6;
+      --shadow: 0 30px 100px rgba(0,0,0,.44);
       --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--night); }
     body {
       margin: 0;
-      color: var(--ink);
+      min-height: 100vh;
+      color: var(--text);
       font-family: var(--sans);
       background:
-        radial-gradient(circle at 14% 4%, rgba(201,139,0,.22), transparent 26rem),
-        radial-gradient(circle at 86% 0%, rgba(161,47,43,.16), transparent 30rem),
-        linear-gradient(180deg, #fbf4e9 0%, var(--cream) 38%, #f3e6d3 100%);
-      min-height: 100vh;
+        radial-gradient(circle at 16% 4%, rgba(207,59,48,.30), transparent 30rem),
+        radial-gradient(circle at 82% 10%, rgba(47,100,163,.28), transparent 34rem),
+        radial-gradient(circle at 54% 76%, rgba(241,185,79,.16), transparent 30rem),
+        linear-gradient(180deg, #050505 0%, #0a0908 44%, #120d09 100%);
+      overflow-x: hidden;
     }
 
     body::before {
@@ -44,409 +46,483 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: .16;
+      opacity: .20;
       background-image:
-        linear-gradient(45deg, rgba(79,32,25,.12) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(79,32,25,.1) 25%, transparent 25%);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(180deg, #000 0%, transparent 68%);
+        linear-gradient(rgba(255,244,223,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,244,223,.06) 1px, transparent 1px),
+        radial-gradient(circle at center, rgba(255,244,223,.14) 1px, transparent 1.5px);
+      background-size: 72px 72px, 72px 72px, 18px 18px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
     }
 
-    a { color: inherit; }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 22%, transparent 78%, rgba(0,0,0,.35));
+      mix-blend-mode: multiply;
+    }
+
+    a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button { cursor: pointer; }
+    ::selection { background: rgba(241,185,79,.35); color: var(--text); }
 
     .site-shell { position: relative; z-index: 1; }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
 
-    .hero {
-      min-height: 88svh;
-      display: grid;
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      width: min(1240px, calc(100% - 32px));
+      display: flex;
       align-items: center;
-      padding: 42px 0 52px;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(8,8,7,.66);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 16px 60px rgba(0,0,0,.36);
+      padding: 10px 12px 10px 18px;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(340px, 520px);
-      gap: clamp(28px, 5vw, 76px);
-      align-items: center;
-    }
-
-    .eyebrow {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      font-weight: 950;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 20deg, var(--gold), var(--red), var(--indigo), var(--jade), var(--gold));
+      box-shadow: 0 0 24px rgba(241,185,79,.38);
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+    .chip, .mini-btn, .btn {
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(255,244,223,.07);
+      color: var(--text);
+      font-weight: 850;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .chip { padding: 8px 11px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    .mini-btn { padding: 10px 13px; font-size: 13px; }
+    .mini-btn:hover, .mini-btn.active { background: rgba(241,185,79,.18); border-color: rgba(241,185,79,.44); box-shadow: 0 0 36px rgba(241,185,79,.12); }
+    .btn { padding: 14px 18px; background: linear-gradient(135deg, var(--gold), var(--saffron)); color: #160d04; box-shadow: 0 18px 52px rgba(241,185,79,.22); }
+    .btn:hover, .mini-btn:hover { transform: translateY(-2px); }
+    .btn.ghost { background: rgba(255,244,223,.07); color: var(--text); box-shadow: none; }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding: 120px 0 56px;
+      position: relative;
+      overflow: clip;
+    }
+
+    .hero::before {
+      content: "GUJARAT";
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -52%);
+      font-family: var(--serif);
+      font-size: clamp(110px, 22vw, 360px);
+      line-height: .7;
+      letter-spacing: -.11em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,244,223,.07);
+      opacity: .9;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .98fr) minmax(360px, .82fr);
+      gap: clamp(32px, 5vw, 76px);
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: .18em;
+      letter-spacing: .22em;
       font-size: 12px;
-      font-weight: 800;
-      color: var(--vermilion);
+      font-weight: 950;
     }
-    .eyebrow::before {
-      content: "";
-      width: 42px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--vermilion), var(--saffron));
-    }
+    .kicker::before { content: ""; width: 52px; height: 2px; background: linear-gradient(90deg, var(--red), var(--gold)); }
 
     h1 {
-      margin: 20px 0 22px;
-      max-width: 900px;
+      margin: 24px 0 22px;
       font-family: var(--serif);
-      font-size: clamp(54px, 9vw, 116px);
-      line-height: .86;
-      letter-spacing: -.065em;
+      font-size: clamp(68px, 11vw, 152px);
+      line-height: .78;
+      letter-spacing: -.08em;
+      max-width: 980px;
+      text-wrap: balance;
     }
-
+    .gradient-text {
+      background: linear-gradient(110deg, #fff7e7 0%, var(--gold) 38%, #ff6f4f 70%, #b8d7ff 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 22px 80px rgba(241,185,79,.14));
+    }
     .lead {
-      max-width: 780px;
       margin: 0;
+      max-width: 770px;
       color: var(--muted);
-      font-size: clamp(17px, 2vw, 21px);
-      line-height: 1.75;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.7;
     }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 13px 18px;
-      background: var(--mahogany);
-      color: #fff8eb;
-      font-weight: 800;
-      box-shadow: 0 12px 30px rgba(79,32,25,.16);
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(79,32,25,.22); }
-    .btn.secondary { background: rgba(255,250,241,.78); color: var(--mahogany); }
-
-    .hero-stats {
+    .stat-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 36px;
-      max-width: 760px;
+      margin-top: 38px;
+      max-width: 820px;
     }
     .stat {
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--paper-soft);
-      box-shadow: 0 16px 50px rgba(79,32,25,.08);
+      border-radius: 24px;
       padding: 18px;
-      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(255,244,223,.09), rgba(255,244,223,.035));
+      box-shadow: inset 0 1px rgba(255,255,255,.08), 0 22px 80px rgba(0,0,0,.20);
     }
-    .stat strong { display: block; font-family: var(--serif); font-size: clamp(30px, 4vw, 48px); line-height: .95; }
-    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .stat strong { display: block; font-family: var(--serif); font-size: clamp(36px, 5vw, 62px); line-height: .9; color: var(--gold); }
+    .stat span { display: block; margin-top: 8px; color: var(--dim); font-size: 13px; line-height: 1.35; }
 
-    .exhibit {
+    .gallery-stack {
       position: relative;
-      min-height: 610px;
+      min-height: 660px;
+      filter: drop-shadow(0 34px 110px rgba(0,0,0,.56));
     }
-    .exhibit-card {
+    .hero-tile {
       position: absolute;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.62);
-      border-radius: 34px;
-      background: #e8d9c1;
-      box-shadow: var(--shadow-strong);
+      border: 1px solid rgba(255,244,223,.22);
+      border-radius: 32px;
+      background: var(--charcoal-2);
+      box-shadow: var(--shadow);
       isolation: isolate;
     }
-    .exhibit-card img { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(1.08) contrast(1.02); }
-    .exhibit-card::after {
+    .hero-tile img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.18) contrast(1.06); transition: transform .6s ease; }
+    .hero-tile:hover img { transform: scale(1.06); }
+    .hero-tile::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(35,20,17,.66));
+      background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.70));
     }
-    .exhibit-card span {
+    .hero-tile span {
       position: absolute;
-      left: 18px; right: 18px; bottom: 18px;
       z-index: 2;
-      color: #fff8eb;
-      font-weight: 800;
-      text-shadow: 0 2px 12px rgba(0,0,0,.35);
+      left: 18px; right: 18px; bottom: 18px;
+      font-weight: 950;
+      color: #fff5dd;
+      text-shadow: 0 2px 18px rgba(0,0,0,.54);
     }
-    .exhibit-card.one { left: 4%; top: 2%; width: 58%; height: 54%; transform: rotate(-4deg); }
-    .exhibit-card.two { right: 0; top: 16%; width: 44%; height: 42%; transform: rotate(5deg); }
-    .exhibit-card.three { left: 18%; bottom: 2%; width: 48%; height: 40%; transform: rotate(3deg); }
-    .exhibit-card.four { right: 7%; bottom: 11%; width: 34%; height: 30%; transform: rotate(-6deg); }
-    .motif-ring {
+    .hero-tile.one { left: 2%; top: 2%; width: 56%; height: 50%; transform: rotate(-7deg); }
+    .hero-tile.two { right: 0; top: 12%; width: 48%; height: 46%; transform: rotate(5deg); }
+    .hero-tile.three { left: 12%; bottom: 4%; width: 52%; height: 42%; transform: rotate(4deg); }
+    .hero-tile.four { right: 7%; bottom: 12%; width: 36%; height: 34%; transform: rotate(-8deg); }
+    .orbital {
       position: absolute;
-      right: 12%; top: 3%;
-      width: 160px; height: 160px;
-      border-radius: 999px;
-      border: 2px dashed rgba(161,47,43,.38);
-      animation: spin 34s linear infinite;
+      right: 13%; top: 0;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      border: 1px dashed rgba(241,185,79,.46);
+      animation: spin 28s linear infinite;
+      box-shadow: inset 0 0 42px rgba(241,185,79,.07);
     }
-    .motif-ring::before, .motif-ring::after {
+    .orbital::before, .orbital::after {
       content: "";
       position: absolute;
       border-radius: 50%;
-      background: var(--saffron);
+      background: var(--gold);
+      box-shadow: 0 0 24px rgba(241,185,79,.8);
     }
-    .motif-ring::before { width: 22px; height: 22px; left: 18px; top: 18px; }
-    .motif-ring::after { width: 14px; height: 14px; right: 28px; bottom: 20px; background: var(--vermilion); }
+    .orbital::before { width: 18px; height: 18px; left: 21px; top: 18px; }
+    .orbital::after { width: 12px; height: 12px; right: 28px; bottom: 24px; background: var(--red); }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    .marquee {
+      border-block: 1px solid var(--line);
+      background: rgba(255,244,223,.04);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 38px;
+      padding: 15px 0;
+      animation: drift 36s linear infinite;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 950;
+    }
+    @keyframes drift { to { transform: translateX(-50%); } }
 
     .control-dock {
       position: sticky;
-      top: 0;
-      z-index: 20;
-      border-block: 1px solid var(--line);
-      background: rgba(248,240,227,.86);
-      backdrop-filter: blur(18px);
+      top: 82px;
+      z-index: 30;
+      margin: 24px auto 0;
+      width: min(1240px, calc(100% - 32px));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(8,8,7,.76);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 28px 90px rgba(0,0,0,.36);
+      overflow: hidden;
     }
     .dock-inner {
-      width: min(1180px, calc(100% - 28px));
-      margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(220px, 1fr) auto;
+      grid-template-columns: minmax(240px, 1fr) auto;
       gap: 14px;
       align-items: center;
-      padding: 13px 0;
+      padding: 12px;
     }
     .searchbox {
       display: flex;
       align-items: center;
       gap: 10px;
       border: 1px solid var(--line);
-      background: rgba(255,250,241,.86);
       border-radius: 999px;
       padding: 0 15px;
-      box-shadow: 0 8px 28px rgba(79,32,25,.06);
+      min-height: 48px;
+      background: rgba(255,244,223,.07);
     }
-    .searchbox span { color: var(--vermilion); font-weight: 900; }
+    .searchbox span { color: var(--gold); font-size: 20px; font-weight: 900; }
     input[type="search"] {
       width: 100%;
       border: 0;
-      outline: 0;
+      outline: none;
       background: transparent;
-      padding: 14px 0;
-      color: var(--ink);
+      color: var(--text);
+      padding: 13px 0;
     }
-    .dock-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-    .mini-btn {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--paper-soft);
-      color: var(--mahogany);
-      padding: 10px 13px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .mini-btn.active { background: var(--mahogany); color: #fff8eb; }
-
+    input[type="search"]::placeholder { color: rgba(255,244,223,.42); }
+    .dock-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
     .category-nav {
-      width: min(1180px, calc(100% - 28px));
-      margin: 0 auto;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
-      padding: 0 0 13px;
+      padding: 0 12px 12px;
       scrollbar-width: thin;
     }
     .cat-pill {
       flex: 0 0 auto;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,250,241,.78);
-      color: var(--mahogany);
-      padding: 10px 13px;
-      font-size: 13px;
-      font-weight: 800;
+      background: rgba(255,244,223,.06);
+      color: var(--muted);
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 900;
       white-space: nowrap;
+      transition: .2s ease;
     }
-    .cat-pill.active { background: var(--vermilion); color: #fff8eb; border-color: transparent; }
+    .cat-pill:hover, .cat-pill.active { color: var(--text); border-color: rgba(241,185,79,.52); background: rgba(241,185,79,.16); }
 
-    .atlas { padding: 54px 0 84px; }
+    .atlas { padding: 82px 0 92px; }
     .intro-panel {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      align-items: stretch;
-      margin-bottom: 34px;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      margin-bottom: 48px;
     }
     .panel {
+      position: relative;
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--paper-soft);
-      box-shadow: var(--shadow);
-      padding: clamp(22px, 4vw, 34px);
-      backdrop-filter: blur(12px);
+      border-radius: 34px;
+      padding: clamp(24px, 4vw, 42px);
+      background: linear-gradient(135deg, rgba(255,244,223,.095), rgba(255,244,223,.035));
+      box-shadow: 0 30px 100px rgba(0,0,0,.22);
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 90deg, transparent, rgba(241,185,79,.18), transparent 28%);
+      animation: spin 18s linear infinite;
+      opacity: .42;
+    }
+    .panel > * { position: relative; z-index: 1; }
+    .meta {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 950;
     }
     .panel h2, .category-head h2 {
-      margin: 0;
+      margin: 12px 0 0;
       font-family: var(--serif);
-      font-size: clamp(34px, 5vw, 62px);
-      letter-spacing: -.045em;
-      line-height: .95;
+      font-size: clamp(38px, 5vw, 76px);
+      line-height: .9;
+      letter-spacing: -.06em;
     }
-    .panel p, .category-head p { color: var(--muted); line-height: 1.72; margin: 16px 0 0; }
+    .panel p, .category-head p { margin: 16px 0 0; color: var(--muted); line-height: 1.72; font-size: 16px; }
+    #resultsMeta { margin: 0 0 20px; }
 
     .category-section {
-      scroll-margin-top: 150px;
-      margin-top: 44px;
+      scroll-margin-top: 196px;
+      padding: 42px 0 66px;
+      border-top: 1px solid var(--line);
     }
     .category-head {
       display: grid;
-      grid-template-columns: minmax(0, .82fr) minmax(300px, 1fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, .94fr) minmax(340px, .72fr);
+      gap: clamp(22px, 4vw, 54px);
       align-items: end;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
-    .category-meta {
-      color: var(--vermilion);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-weight: 900;
-      margin-bottom: 12px;
-    }
+    .category-head h2 { color: var(--text); }
     .signature {
-      position: relative;
-      height: 330px;
+      min-height: 280px;
       overflow: hidden;
-      border-radius: var(--radius-lg);
-      background: #dfcfb6;
+      border-radius: 32px;
+      border: 1px solid var(--line-strong);
+      background: var(--charcoal-2);
+      position: relative;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,.6);
     }
-    .signature img { width: 100%; height: 118%; object-fit: cover; transform: translateY(var(--shift, 0)); filter: saturate(1.05); }
-    .signature::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(35,20,17,.64), transparent 62%);
-    }
-    .signature-label {
-      position: absolute;
-      z-index: 2;
-      left: 24px; bottom: 24px;
-      max-width: 360px;
-      color: #fff8eb;
-      font-weight: 800;
-      line-height: 1.25;
-    }
+    .signature img { width: 100%; height: 116%; object-fit: cover; display: block; transform: translateY(var(--shift, 0)); filter: saturate(1.18) contrast(1.04); }
+    .signature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78), transparent 70%); }
+    .signature-label { position: absolute; left: 22px; bottom: 20px; z-index: 2; max-width: 360px; font-weight: 950; color: #fff4df; }
 
     .style-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
     }
     .style-card {
-      overflow: hidden;
-      min-height: 100%;
-      border: 1px solid rgba(79,32,25,.12);
-      border-radius: 28px;
-      background: rgba(255,250,241,.82);
-      box-shadow: 0 18px 54px rgba(79,32,25,.1);
-      transform: translateY(20px);
-      opacity: 0;
-      transition: opacity .55s ease, transform .55s ease, box-shadow .24s ease;
-    }
-    .style-card.revealed { opacity: 1; transform: translateY(0); }
-    .style-card:hover { box-shadow: 0 26px 76px rgba(79,32,25,.18); transform: translateY(-4px); }
-    .style-art {
+      grid-column: span 4;
       position: relative;
-      aspect-ratio: 4 / 5;
+      min-height: 520px;
       overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(161,47,43,.18), rgba(201,139,0,.13)),
-        repeating-linear-gradient(45deg, rgba(79,32,25,.08), rgba(79,32,25,.08) 7px, rgba(255,255,255,.08) 7px, rgba(255,255,255,.08) 15px);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--charcoal);
+      box-shadow: 0 28px 90px rgba(0,0,0,.30);
+      transform: translateY(28px) scale(.98);
+      opacity: 0;
+      transition: opacity .6s ease, transform .6s ease, border-color .25s ease, box-shadow .25s ease;
     }
-    .style-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-    .style-card:hover .style-art img { transform: scale(1.045); }
+    .style-card:nth-child(5n + 1) { grid-column: span 5; min-height: 610px; }
+    .style-card:nth-child(5n + 2) { grid-column: span 7; min-height: 610px; }
+    .style-card.revealed { opacity: 1; transform: translateY(0) scale(1); }
+    .style-card:hover { border-color: rgba(241,185,79,.50); box-shadow: 0 34px 110px rgba(0,0,0,.44), 0 0 60px rgba(241,185,79,.10); transform: translateY(-6px); }
+    .style-art { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(207,59,48,.18), rgba(47,100,163,.16)); }
+    .style-art img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.16) contrast(1.05); transition: transform .65s ease, filter .65s ease; }
+    .style-card:hover .style-art img { transform: scale(1.07); filter: saturate(1.28) contrast(1.08); }
     .style-art::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(35,20,17,.55));
-      opacity: .72;
+      background: linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.20) 34%, rgba(0,0,0,.88) 100%);
     }
     .badge {
       position: absolute;
-      top: 14px; left: 14px; z-index: 2;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(255,250,241,.86);
-      color: var(--mahogany);
+      top: 16px; left: 16px; right: 16px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: #170f06;
       font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .09em;
+      font-weight: 950;
       text-transform: uppercase;
-      max-width: calc(100% - 28px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: .10em;
     }
-    .style-body { padding: 18px; display: grid; gap: 13px; }
-    .title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
-    h3 { margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: -.025em; }
-    .num { color: var(--vermilion); font-weight: 900; font-size: 13px; }
-    .desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.62; }
+    .badge span { border-radius: 999px; background: rgba(255,244,223,.88); padding: 8px 10px; max-width: 78%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge em { font-style: normal; color: var(--text); background: rgba(0,0,0,.44); border: 1px solid var(--line); border-radius: 999px; padding: 8px 10px; }
+    .style-body {
+      position: absolute;
+      z-index: 2;
+      left: 0; right: 0; bottom: 0;
+      padding: 22px;
+      display: grid;
+      gap: 13px;
+    }
+    h3 { margin: 0; font-family: var(--serif); font-size: clamp(31px, 4vw, 54px); line-height: .9; letter-spacing: -.055em; text-shadow: 0 5px 28px rgba(0,0,0,.52); }
+    .desc { margin: 0; color: rgba(255,244,223,.76); line-height: 1.62; font-size: 14px; max-width: 64ch; }
     .prompt-preview {
       margin: 0;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(79,32,25,.045);
-      color: var(--mahogany);
-      padding: 13px;
+      border-left: 2px solid var(--gold);
+      background: rgba(0,0,0,.34);
+      color: rgba(255,244,223,.72);
+      padding: 12px 13px;
       font-size: 12px;
       line-height: 1.5;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      backdrop-filter: blur(10px);
     }
     .card-actions { display: flex; gap: 9px; flex-wrap: wrap; }
     .card-actions button {
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255,244,223,.25);
       border-radius: 999px;
       padding: 10px 12px;
-      background: var(--mahogany);
-      color: #fff8eb;
+      background: rgba(241,185,79,.94);
+      color: #160d04;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
     }
-    .card-actions button.secondary { background: rgba(255,250,241,.88); color: var(--mahogany); }
+    .card-actions button.secondary { background: rgba(255,244,223,.09); color: var(--text); }
 
     .empty {
       margin: 34px 0;
-      border: 1px dashed rgba(79,32,25,.24);
-      border-radius: var(--radius-lg);
-      padding: 48px 24px;
+      border: 1px dashed rgba(241,185,79,.32);
+      border-radius: 30px;
+      padding: 54px 24px;
       text-align: center;
       color: var(--muted);
-      background: rgba(255,250,241,.55);
+      background: rgba(255,244,223,.04);
     }
 
     dialog {
-      width: min(1040px, calc(100% - 28px));
-      border: 0;
+      width: min(1120px, calc(100% - 28px));
+      border: 1px solid var(--line-strong);
       border-radius: 34px;
       padding: 0;
       overflow: hidden;
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: var(--shadow-strong);
+      background: #0d0c0a;
+      color: var(--text);
+      box-shadow: 0 38px 140px rgba(0,0,0,.72);
     }
-    dialog::backdrop { background: rgba(28,17,13,.58); backdrop-filter: blur(8px); }
-    .modal-grid { display: grid; grid-template-columns: .95fr 1.05fr; min-height: 620px; }
-    .modal-art { background: #dfcfb6; min-height: 420px; }
-    .modal-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .modal-content { padding: clamp(22px, 4vw, 36px); display: grid; gap: 18px; align-content: start; }
-    .close-btn { justify-self: end; border: 0; background: rgba(79,32,25,.08); color: var(--mahogany); border-radius: 999px; padding: 9px 12px; font-weight: 900; }
-    .modal-content h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 58px); line-height: .95; letter-spacing: -.04em; }
-    .modal-prompt {
-      border: 1px solid var(--line);
-      background: rgba(79,32,25,.045);
-      border-radius: 20px;
-      padding: 16px;
-      color: var(--mahogany);
-      line-height: 1.6;
-      font-size: 14px;
-    }
+    dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(12px); }
+    .modal-grid { display: grid; grid-template-columns: 1.03fr .97fr; min-height: 660px; }
+    .modal-art { background: #17130f; min-height: 440px; }
+    .modal-art img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.18) contrast(1.05); }
+    .modal-content { padding: clamp(24px, 4vw, 42px); display: grid; gap: 18px; align-content: start; }
+    .close-btn { justify-self: end; border: 1px solid var(--line); background: rgba(255,244,223,.07); color: var(--text); border-radius: 999px; padding: 10px 13px; font-weight: 900; }
+    .modal-content h2 { margin: 0; font-family: var(--serif); font-size: clamp(42px, 5vw, 82px); line-height: .86; letter-spacing: -.06em; }
+    .modal-prompt { border: 1px solid var(--line); background: rgba(255,244,223,.06); border-radius: 20px; padding: 16px; color: rgba(255,244,223,.76); line-height: 1.62; font-size: 14px; }
     .related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .related button { border: 1px solid var(--line); background: rgba(255,250,241,.82); border-radius: 16px; padding: 10px; color: var(--mahogany); font-size: 12px; font-weight: 800; text-align: left; }
+    .related button { border: 1px solid var(--line); background: rgba(255,244,223,.06); border-radius: 16px; padding: 12px; color: var(--text); font-size: 12px; font-weight: 850; text-align: left; }
 
     .toast {
       position: fixed;
@@ -456,78 +532,92 @@
       opacity: 0;
       pointer-events: none;
       border-radius: 999px;
-      background: var(--mahogany);
-      color: #fff8eb;
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: #160d04;
       padding: 13px 18px;
-      font-weight: 850;
-      box-shadow: 0 18px 52px rgba(35,20,17,.28);
+      font-weight: 950;
+      box-shadow: 0 18px 52px rgba(0,0,0,.36);
       transition: opacity .22s ease, transform .22s ease;
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 34px 0 54px;
-      color: var(--muted);
-    }
+    footer { border-top: 1px solid var(--line); padding: 38px 0 58px; color: var(--dim); }
     footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 
-    @media (max-width: 980px) {
-      .hero { min-height: auto; padding-top: 34px; }
+    @media (max-width: 1080px) {
       .hero-grid, .intro-panel, .category-head, .modal-grid { grid-template-columns: 1fr; }
-      .exhibit { min-height: 440px; }
-      .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .signature { height: 260px; }
+      .gallery-stack { min-height: 520px; }
+      .style-card, .style-card:nth-child(5n + 1), .style-card:nth-child(5n + 2) { grid-column: span 6; min-height: 560px; }
+      .control-dock { top: 78px; }
     }
-    @media (max-width: 680px) {
-      .wrap { width: min(100% - 28px, 1180px); }
-      h1 { font-size: clamp(46px, 18vw, 72px); }
-      .hero-stats, .style-grid, .dock-inner { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 1240px); }
+      .topbar { top: 10px; border-radius: 24px; align-items: flex-start; }
+      .topbar-actions .chip { display: none; }
+      h1 { font-size: clamp(60px, 18vw, 92px); }
+      .stat-strip, .dock-inner { grid-template-columns: 1fr; }
       .dock-actions { justify-content: stretch; }
       .mini-btn { flex: 1; }
-      .exhibit { min-height: 330px; }
-      .exhibit-card.one { left: 0; top: 2%; width: 66%; height: 50%; }
-      .exhibit-card.two { right: 0; top: 20%; width: 48%; height: 42%; }
-      .exhibit-card.three { left: 10%; bottom: 2%; width: 56%; height: 38%; }
-      .exhibit-card.four { display: none; }
-      .motif-ring { width: 100px; height: 100px; }
-      .category-section { scroll-margin-top: 210px; }
+      .hero { padding-top: 112px; }
+      .gallery-stack { min-height: 390px; }
+      .hero-tile.one { left: 0; top: 2%; width: 67%; height: 52%; }
+      .hero-tile.two { right: 0; top: 22%; width: 50%; height: 42%; }
+      .hero-tile.three { left: 8%; bottom: 0; width: 58%; height: 38%; }
+      .hero-tile.four { display: none; }
+      .orbital { width: 108px; height: 108px; }
+      .style-card, .style-card:nth-child(5n + 1), .style-card:nth-child(5n + 2) { grid-column: span 12; min-height: 520px; }
+      .category-section { scroll-margin-top: 236px; }
       dialog { width: 100%; height: 100%; max-height: 100%; border-radius: 0; }
-      .modal-art { min-height: 320px; }
+      .related { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="site-shell">
+    <div class="topbar" aria-label="Site navigation">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>Gujjudesign</span></a>
+      <div class="topbar-actions">
+        <span class="chip">Dark gallery edition</span>
+        <a class="mini-btn" href="#atlas">Open atlas</a>
+      </div>
+    </div>
+
     <header class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Gujarat craft atlas</div>
-          <h1>62 living traditions. Infinite design prompts.</h1>
-          <p class="lead">Gujjudesign is a premium visual atlas for designers, researchers, founders, and AI creators exploring Gujarat's folk art, textiles, craft materials, architecture, performance culture, and ritual surfaces.</p>
+          <div class="kicker">Gujarat craft intelligence</div>
+          <h1><span class="gradient-text">A living museum of pattern, ritual, and material memory.</span></h1>
+          <p class="lead">A dramatically reimagined atlas for turning Gujarat's folk painting, textile systems, architecture, performance, and ritual surfaces into modern creative direction and AI-ready visual prompts.</p>
           <div class="hero-actions">
-            <a class="btn" href="#atlas">Explore the atlas</a>
-            <button class="btn secondary" id="heroRandom" type="button">Surprise me</button>
+            <a class="btn" href="#atlas">Enter the gallery</a>
+            <button class="btn ghost" id="heroRandom" type="button">Spin a tradition</button>
           </div>
-          <div class="hero-stats" aria-label="Atlas statistics">
-            <div class="stat"><strong>62</strong><span>art, craft, textile, architecture, performance, and ritual styles</span></div>
-            <div class="stat"><strong>6</strong><span>curated cultural design categories</span></div>
-            <div class="stat"><strong>1-click</strong><span>AI-ready visual language prompts</span></div>
+          <div class="stat-strip" aria-label="Atlas statistics">
+            <div class="stat"><strong>62</strong><span>heritage styles, craft systems, and visual traditions</span></div>
+            <div class="stat"><strong>6</strong><span>museum-like wings organized by design language</span></div>
+            <div class="stat"><strong>∞</strong><span>AI prompts for brands, products, interiors, and campaigns</span></div>
           </div>
         </div>
-        <div class="exhibit" aria-hidden="true">
-          <div class="motif-ring"></div>
-          <figure class="exhibit-card one"><img src="images/08-patola-double-ikat-weaving.png" alt="" /><span>Patola geometry</span></figure>
-          <figure class="exhibit-card two"><img src="images/33-lippan-kaam.png" alt="" /><span>Lippan relief</span></figure>
-          <figure class="exhibit-card three"><img src="images/47-stepwell-architecture-vav.png" alt="" /><span>Stepwell depth</span></figure>
-          <figure class="exhibit-card four"><img src="images/21-kutch-embroidery.png" alt="" /><span>Kutch mirrorwork</span></figure>
+        <div class="gallery-stack" aria-hidden="true">
+          <div class="orbital"></div>
+          <figure class="hero-tile one"><img src="images/08-patola-double-ikat-weaving.png" alt="" /><span>Patola double ikat geometry</span></figure>
+          <figure class="hero-tile two"><img src="images/33-lippan-kaam.png" alt="" /><span>Lippan mirror relief</span></figure>
+          <figure class="hero-tile three"><img src="images/47-stepwell-architecture-vav.png" alt="" /><span>Stepwell shadow architecture</span></figure>
+          <figure class="hero-tile four"><img src="images/21-kutch-embroidery.png" alt="" /><span>Kutch embroidered light</span></figure>
         </div>
       </div>
     </header>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Bandhani</span><span>Patola</span><span>Ajrakh</span><span>Lippan Kaam</span><span>Kutch Embroidery</span><span>Stepwells</span><span>Rangoli</span><span>Garba</span><span>Pichwai</span><span>Toran</span>
+        <span>Bandhani</span><span>Patola</span><span>Ajrakh</span><span>Lippan Kaam</span><span>Kutch Embroidery</span><span>Stepwells</span><span>Rangoli</span><span>Garba</span><span>Pichwai</span><span>Toran</span>
+      </div>
+    </div>
+
     <nav class="control-dock" aria-label="Atlas controls">
       <div class="dock-inner">
-        <label class="searchbox" for="search"><span>⌕</span><input id="search" type="search" placeholder="Search styles, motifs, materials, communities, prompts…" autocomplete="off" /></label>
+        <label class="searchbox" for="search"><span>⌕</span><input id="search" type="search" placeholder="Search motifs, materials, communities, dance, stone, mirror, ikat…" autocomplete="off" /></label>
         <div class="dock-actions">
           <button class="mini-btn active" id="showAll" type="button">Show all</button>
           <button class="mini-btn" id="randomStyle" type="button">Random style</button>
@@ -541,26 +631,26 @@
       <div class="wrap">
         <section class="intro-panel" aria-label="About this atlas">
           <div class="panel">
-            <div class="category-meta">Living archive</div>
-            <h2>From heritage grammar to modern creative systems.</h2>
-            <p>Each card treats a Gujarati tradition as a design language: motifs, materials, color behavior, composition, texture, and cultural context are translated into a reusable prompt.</p>
+            <div class="meta">Not a catalog — a design engine</div>
+            <h2>Every tradition becomes a visual operating system.</h2>
+            <p>Cards now behave like gallery posters: image-first, high contrast, cinematic, and built to make the cultural source material feel immediately different from the previous static grid.</p>
           </div>
           <div class="panel">
-            <div class="category-meta">Built for AI workflows</div>
-            <h2>Copy, remix, prototype, refine.</h2>
-            <p>Use the prompts as starting points for brand worlds, product surfaces, interiors, campaign visuals, editorial design, image generation, and interface concepts — then refine with your own subject, palette, and medium.</p>
+            <div class="meta">For modern AI workflows</div>
+            <h2>Copy the grammar. Remix the future.</h2>
+            <p>Open a style, copy its prompt, or spin a random tradition when you need a fast creative spark for a brand world, product surface, editorial campaign, interior, or image generation run.</p>
           </div>
         </section>
-        <div id="resultsMeta" class="category-meta"></div>
+        <div id="resultsMeta" class="meta"></div>
         <div id="sections"></div>
-        <div id="empty" class="empty" hidden>No styles match that search. Try a motif like “mirror”, “stone”, “dance”, “ikat”, or “ritual”.</div>
+        <div id="empty" class="empty" hidden>No styles match that search. Try “mirror”, “stone”, “dance”, “ikat”, “ritual”, or “embroidery”.</div>
       </div>
     </main>
 
     <footer>
       <div class="wrap">
-        <span>Gujjudesign — Gujarat Art Styles Atlas</span>
-        <span>A visual reference for designers, researchers, and AI creators.</span>
+        <span>Gujjudesign — Dark Gallery Craft Atlas</span>
+        <span>Gujarat's visual traditions translated into reusable creative prompts.</span>
       </div>
     </footer>
   </div>
@@ -570,13 +660,13 @@
       <div class="modal-art"><img id="modalImage" alt="" /></div>
       <div class="modal-content">
         <button class="close-btn" id="closeModal" type="button">Close ×</button>
-        <div class="category-meta" id="modalCategory"></div>
+        <div class="meta" id="modalCategory"></div>
         <h2 id="modalTitle"></h2>
         <p class="desc" id="modalDesc"></p>
         <div class="modal-prompt" id="modalPrompt"></div>
         <div class="card-actions"><button id="modalCopy" type="button">Copy prompt</button><button id="modalUse" class="secondary" type="button">Copy style brief</button></div>
         <div>
-          <div class="category-meta">Related styles</div>
+          <div class="meta">Related styles</div>
           <div class="related" id="relatedStyles"></div>
         </div>
       </div>
@@ -586,11 +676,11 @@
 
   <script>
     const CATEGORY_COPY = {
-      'Folk & Painting Traditions': 'Ritual murals, devotional cloths, tribal geometry, and storytelling surfaces that turn walls and textiles into living narrative fields.',
-      'Textile & Surface Design Traditions': 'Dye, weave, stitch, mirror, thread, and resist techniques that define Gujarat as a laboratory of pattern systems.',
+      'Folk & Painting Traditions': 'Ritual murals, devotional cloths, tribal geometry, and storytelling surfaces staged as narrative lightboxes.',
+      'Textile & Surface Design Traditions': 'Dye, weave, stitch, mirror, thread, and resist techniques presented as dense pattern engines.',
       'Craft & Material Arts': 'Mud, mirror, clay, wood, stone, metal, bamboo, leather, bead, and cane practices translated into tactile design cues.',
-      'Architectural & Sculptural Styles': 'Stepwells, temples, havelis, jalis, gateways, and stone ornament that shape light, shadow, depth, and threshold.',
-      'Performing & Visual Culture': 'Dance, theatre, puppetry, costume, rhythm, and communal spectacle as kinetic visual language.',
+      'Architectural & Sculptural Styles': 'Stepwells, temples, havelis, jalis, gateways, and carved stone as dramatic shadow systems.',
+      'Performing & Visual Culture': 'Dance, theatre, puppetry, costume, rhythm, and communal spectacle interpreted as kinetic visual language.',
       'Ritual & Decorative Arts': 'Thresholds, floors, hangings, sacred cloths, and auspicious symbols designed for ceremony and welcome.'
     };
 
@@ -611,6 +701,7 @@
     const normalize = value => String(value || '').toLowerCase();
     const categories = () => [...new Set(DATA.map(item => item.category))];
     const slug = value => normalize(value).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const escapeHTML = value => String(value || '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
 
     function showToast(message = 'Copied') {
       toast.textContent = message;
@@ -665,7 +756,7 @@
       art.className = 'style-art';
       const badge = document.createElement('div');
       badge.className = 'badge';
-      badge.textContent = item.category;
+      badge.innerHTML = `<span>${escapeHTML(item.category)}</span><em>#${String(item.id).padStart(2, '0')}</em>`;
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.name;
@@ -676,14 +767,8 @@
 
       const body = document.createElement('div');
       body.className = 'style-body';
-      const titleRow = document.createElement('div');
-      titleRow.className = 'title-row';
       const title = document.createElement('h3');
       title.textContent = item.name;
-      const num = document.createElement('div');
-      num.className = 'num';
-      num.textContent = String(item.id).padStart(2, '0');
-      titleRow.append(title, num);
       const desc = document.createElement('p');
       desc.className = 'desc';
       desc.textContent = item.desc;
@@ -699,10 +784,10 @@
       const detail = document.createElement('button');
       detail.type = 'button';
       detail.className = 'secondary';
-      detail.textContent = 'View details';
+      detail.textContent = 'Open exhibit';
       detail.addEventListener('click', event => { event.stopPropagation(); openModal(item); });
       actions.append(copy, detail);
-      body.append(titleRow, desc, prompt, actions);
+      body.append(title, desc, prompt, actions);
       card.append(art, body);
       card.addEventListener('click', () => openModal(item));
       return card;
@@ -713,7 +798,7 @@
       const matching = DATA.filter(itemMatches);
       empty.hidden = matching.length !== 0;
       resultsMeta.textContent = matching.length === DATA.length
-        ? `Showing all ${DATA.length} styles across ${categories().length} categories`
+        ? `Showing all ${DATA.length} styles across ${categories().length} gallery wings`
         : `Showing ${matching.length} matching style${matching.length === 1 ? '' : 's'}`;
 
       categories().forEach(category => {
@@ -727,13 +812,13 @@
         section.innerHTML = `
           <div class="category-head">
             <div>
-              <div class="category-meta">${items.length} style${items.length === 1 ? '' : 's'}</div>
-              <h2>${category}</h2>
-              <p>${CATEGORY_COPY[category] || 'A curated set of Gujarati visual traditions and reusable design prompts.'}</p>
+              <div class="meta">${items.length} exhibit${items.length === 1 ? '' : 's'}</div>
+              <h2>${escapeHTML(category)}</h2>
+              <p>${escapeHTML(CATEGORY_COPY[category] || 'A curated set of Gujarati visual traditions and reusable design prompts.')}</p>
             </div>
             <div class="signature">
-              <img src="${first.image}" alt="${first.name}" loading="lazy" decoding="async" />
-              <div class="signature-label">Signature reference: ${first.name}</div>
+              <img src="${escapeHTML(first.image)}" alt="${escapeHTML(first.name)}" loading="lazy" decoding="async" />
+              <div class="signature-label">Signature exhibit: ${escapeHTML(first.name)}</div>
             </div>
           </div>
           <div class="style-grid"></div>`;
@@ -761,7 +846,7 @@
       activeModalItem = item;
       document.getElementById('modalImage').src = item.image;
       document.getElementById('modalImage').alt = item.name;
-      document.getElementById('modalCategory').textContent = `${item.category} · #${String(item.id).padStart(2, '0')}`;
+      document.getElementById('modalCategory').textContent = `${item.category} · exhibit #${String(item.id).padStart(2, '0')}`;
       document.getElementById('modalTitle').textContent = item.name;
       document.getElementById('modalDesc').textContent = item.desc;
       document.getElementById('modalPrompt').textContent = item.prompt;
@@ -800,7 +885,7 @@
       const sections = [...document.querySelectorAll('.category-section')];
       const current = sections.find(section => {
         const rect = section.getBoundingClientRect();
-        return rect.top <= 190 && rect.bottom > 190;
+        return rect.top <= 220 && rect.bottom > 220;
       });
       if (current && current.dataset.category !== activeCategory) {
         activeCategory = current.dataset.category;
@@ -815,7 +900,7 @@
       requestAnimationFrame(() => {
         document.querySelectorAll('.signature img').forEach(img => {
           const rect = img.parentElement.getBoundingClientRect();
-          const shift = Math.max(-34, Math.min(34, (window.innerHeight / 2 - rect.top) * .035));
+          const shift = Math.max(-38, Math.min(38, (window.innerHeight / 2 - rect.top) * .04));
           img.style.setProperty('--shift', `${shift}px`);
         });
         updateActiveCategoryOnScroll();
@@ -830,7 +915,7 @@
         query = normalize(search.value.trim());
         activeCategory = '';
         renderSections();
-      }, 180);
+      }, 160);
     });
 
     document.getElementById('showAll').addEventListener('click', () => {
@@ -843,11 +928,11 @@
     document.getElementById('randomStyle').addEventListener('click', surprise);
     document.getElementById('heroRandom').addEventListener('click', surprise);
     document.getElementById('copyCollection').addEventListener('click', () => {
-      copyText('Create a premium visual design system inspired by Gujarat art traditions: folk painting, Bandhani, Patola, Ajrakh, Kutch embroidery, Lippan Kaam, stepwell architecture, jali lattice, Garba movement, torans, rangoli, and Pichwai devotional cloth. Blend heritage motifs with modern editorial composition, warm cream paper, vermilion, saffron, indigo, mahogany, tactile textile texture, and museum-quality craft detail.', 'Collection brief copied');
+      copyText('Create a dramatic dark-gallery visual design system inspired by Gujarat art traditions: Bandhani, Patola, Ajrakh, Kutch embroidery, Lippan Kaam, stepwell architecture, jali lattice, Garba movement, torans, rangoli, and Pichwai cloth. Use black museum walls, illuminated craft imagery, saffron-gold accents, vermilion, indigo, tactile textile texture, cinematic poster crops, and high-contrast editorial composition.', 'Collection brief copied');
     });
     document.getElementById('closeModal').addEventListener('click', () => modal.close());
     document.getElementById('modalCopy').addEventListener('click', () => activeModalItem && copyText(activeModalItem.prompt, 'Prompt copied'));
-    document.getElementById('modalUse').addEventListener('click', () => activeModalItem && copyText(`Create a design using ${activeModalItem.name} from Gujarat as the primary visual language. ${activeModalItem.prompt}`, 'Style brief copied'));
+    document.getElementById('modalUse').addEventListener('click', () => activeModalItem && copyText(`Create a dramatic design using ${activeModalItem.name} from Gujarat as the primary visual language. ${activeModalItem.prompt}`, 'Style brief copied'));
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 
     fetch('data/styles.json')
