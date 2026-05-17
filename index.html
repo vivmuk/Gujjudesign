@@ -3,317 +3,864 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gujarat Art Styles Atlas</title>
+  <meta name="description" content="Gujjudesign is an interactive atlas of 62 Gujarat art, craft, textile, architecture, performance, and ritual traditions with reusable AI design prompts." />
+  <title>Gujjudesign — Gujarat Art Styles Atlas</title>
   <style>
     :root {
-      --bg: #f6f0e6;
-      --paper: rgba(255,255,255,0.72);
-      --text: #241714;
-      --muted: #6e564d;
-      --accent: #a12f2b;
-      --accent-2: #c98b00;
-      --deep: #4f2019;
-      --line: rgba(79,32,25,0.12);
-      --shadow: 0 20px 60px rgba(71,40,25,.12);
-      --radius: 24px;
-      --font: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --cream: #f8f0e3;
+      --paper: #fffaf1;
+      --paper-soft: rgba(255,250,241,.74);
+      --ink: #231411;
+      --muted: #765f52;
+      --vermilion: #a12f2b;
+      --saffron: #c98b00;
+      --indigo: #173f5f;
+      --mahogany: #4f2019;
+      --line: rgba(79,32,25,.14);
+      --shadow: 0 24px 70px rgba(67,38,22,.14);
+      --shadow-strong: 0 30px 120px rgba(34,18,12,.22);
+      --radius-lg: 32px;
+      --radius-md: 22px;
+      --radius-sm: 14px;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0; font-family: var(--font); color: var(--text);
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
       background:
-        radial-gradient(circle at 20% 10%, rgba(201,139,0,.16), transparent 24%),
-        radial-gradient(circle at 80% 0%, rgba(161,47,43,.12), transparent 24%),
-        linear-gradient(180deg, #f9f3eb, #f3ebdf 40%, #f8f2ea 100%);
+        radial-gradient(circle at 14% 4%, rgba(201,139,0,.22), transparent 26rem),
+        radial-gradient(circle at 86% 0%, rgba(161,47,43,.16), transparent 30rem),
+        linear-gradient(180deg, #fbf4e9 0%, var(--cream) 38%, #f3e6d3 100%);
       min-height: 100vh;
     }
-    header {
-      padding: 64px 24px 32px;
-      position: relative;
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(45deg, rgba(79,32,25,.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(79,32,25,.1) 25%, transparent 25%);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 68%);
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .site-shell { position: relative; z-index: 1; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .hero {
+      min-height: 88svh;
+      display: grid;
+      align-items: center;
+      padding: 42px 0 52px;
       overflow: hidden;
     }
-    .wrap { max-width: 1320px; margin: 0 auto; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; color: var(--accent); font-weight: 700; }
-    h1 { font-size: clamp(40px, 8vw, 88px); line-height: .95; margin: 16px 0; max-width: 900px; }
-    .lead { max-width: 860px; font-size: 18px; line-height: 1.7; color: var(--muted); }
-    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 24px; margin-top: 36px; }
-    .concept-strip { max-width: 1320px; margin: 0 auto; padding: 0 24px 8px; display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .glass {
-      background: var(--paper); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.5);
-      border-radius: var(--radius); box-shadow: var(--shadow);
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, 520px);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
     }
-    .hero-card { padding: 28px; }
-    .concept-card { padding: 18px; display:flex; flex-direction:column; gap: 14px; min-height: 220px; }
-    .concept-card svg { width: 100%; height: 120px; display:block; }
-    .concept-card h4 { margin: 0; font-size: 16px; }
-    .concept-card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
-    .pillbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .pill { padding: 10px 14px; border-radius: 999px; background: rgba(161,47,43,.08); color: var(--deep); font-size: 13px; }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .stat { padding: 20px; }
-    .stat strong { display: block; font-size: 30px; }
-    .toolbar { position: sticky; top: 0; z-index: 10; padding: 16px 24px; backdrop-filter: blur(12px); background: rgba(246,240,230,.88); border-top: 1px solid transparent; border-bottom: 1px solid var(--line); }
-    .toolbar-inner { max-width: 1320px; margin: 0 auto; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
-    input, select { border:1px solid var(--line); background:white; border-radius: 14px; padding: 14px 16px; font: inherit; color: var(--text); }
-    input { flex:1 1 260px; min-width:220px; }
-    select { min-width: 220px; }
-    .results-meta { max-width: 1320px; margin: 18px auto 0; padding: 0 24px; color: var(--muted); font-size: 14px; }
-    .grid { max-width: 1320px; margin: 18px auto 80px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
-    .card { overflow: hidden; display:flex; flex-direction:column; }
-    .art {
-      aspect-ratio: 4 / 5; position: relative; overflow: hidden; background:
-      linear-gradient(135deg, rgba(161,47,43,.18), rgba(201,139,0,.10)),
-      repeating-linear-gradient(45deg, rgba(161,47,43,.05), rgba(161,47,43,.05) 10px, rgba(255,255,255,.08) 10px, rgba(255,255,255,.08) 20px);
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--vermilion);
     }
-    .art img { width: 100%; height: 100%; object-fit: cover; display:block; opacity: 0; transition: opacity .35s ease; }
-    .art img.loaded { opacity: 1; }
-    .badge { position: absolute; top: 14px; left: 14px; padding: 8px 10px; border-radius: 999px; background: rgba(255,255,255,.82); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-    .content { padding: 18px; display:flex; flex-direction:column; gap:14px; }
-    .title-row { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
-    h3 { margin: 0; font-size: 22px; line-height: 1.1; }
-    .num { color: var(--accent); font-weight: 800; font-size: 14px; min-width: 32px; text-align:right; }
-    .desc { color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .prompt { background: rgba(79,32,25,.04); border:1px solid var(--line); border-radius: 18px; padding: 14px; font-size: 13px; line-height: 1.55; color: var(--deep); }
-    .actions { display:flex; gap:10px; }
-    button {
-      border: none; cursor: pointer; border-radius: 14px; padding: 12px 14px; font: inherit; font-weight: 700;
-      background: var(--deep); color: white;
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--vermilion), var(--saffron));
     }
-    button.secondary { background: white; color: var(--deep); border:1px solid var(--line); }
-    footer { max-width:1320px; margin:0 auto; padding:0 24px 60px; color:var(--muted); }
-    .empty { padding: 40px 24px; text-align:center; color: var(--muted); }
-    .load-more-wrap { max-width: 1320px; margin: 0 auto 80px; padding: 0 24px; display:flex; justify-content:center; }
-    .load-more { min-width: 220px; }
-    @media (max-width: 900px) {
-      header { padding: 44px 18px 20px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .concept-strip { padding: 0 16px 8px; grid-template-columns: 1fr; }
-      .toolbar { padding: 12px 16px; }
-      .toolbar-inner { gap: 10px; }
-      input, select { width: 100%; min-width: 0; }
-      .results-meta { padding: 0 16px; }
-      .grid { padding: 0 16px; grid-template-columns: 1fr; gap: 16px; }
-      .content { padding: 16px; gap: 12px; }
-      h3 { font-size: 20px; }
-      .actions { flex-direction: column; }
-      button { width: 100%; }
-      .load-more-wrap { padding: 0 16px 48px; }
+
+    h1 {
+      margin: 20px 0 22px;
+      max-width: 900px;
+      font-family: var(--serif);
+      font-size: clamp(54px, 9vw, 116px);
+      line-height: .86;
+      letter-spacing: -.065em;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: var(--mahogany);
+      color: #fff8eb;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(79,32,25,.16);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(79,32,25,.22); }
+    .btn.secondary { background: rgba(255,250,241,.78); color: var(--mahogany); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+      max-width: 760px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper-soft);
+      box-shadow: 0 16px 50px rgba(79,32,25,.08);
+      padding: 18px;
+      backdrop-filter: blur(14px);
+    }
+    .stat strong { display: block; font-family: var(--serif); font-size: clamp(30px, 4vw, 48px); line-height: .95; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    .exhibit {
+      position: relative;
+      min-height: 610px;
+    }
+    .exhibit-card {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.62);
+      border-radius: 34px;
+      background: #e8d9c1;
+      box-shadow: var(--shadow-strong);
+      isolation: isolate;
+    }
+    .exhibit-card img { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(1.08) contrast(1.02); }
+    .exhibit-card::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(35,20,17,.66));
+    }
+    .exhibit-card span {
+      position: absolute;
+      left: 18px; right: 18px; bottom: 18px;
+      z-index: 2;
+      color: #fff8eb;
+      font-weight: 800;
+      text-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .exhibit-card.one { left: 4%; top: 2%; width: 58%; height: 54%; transform: rotate(-4deg); }
+    .exhibit-card.two { right: 0; top: 16%; width: 44%; height: 42%; transform: rotate(5deg); }
+    .exhibit-card.three { left: 18%; bottom: 2%; width: 48%; height: 40%; transform: rotate(3deg); }
+    .exhibit-card.four { right: 7%; bottom: 11%; width: 34%; height: 30%; transform: rotate(-6deg); }
+    .motif-ring {
+      position: absolute;
+      right: 12%; top: 3%;
+      width: 160px; height: 160px;
+      border-radius: 999px;
+      border: 2px dashed rgba(161,47,43,.38);
+      animation: spin 34s linear infinite;
+    }
+    .motif-ring::before, .motif-ring::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: var(--saffron);
+    }
+    .motif-ring::before { width: 22px; height: 22px; left: 18px; top: 18px; }
+    .motif-ring::after { width: 14px; height: 14px; right: 28px; bottom: 20px; background: var(--vermilion); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .control-dock {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-block: 1px solid var(--line);
+      background: rgba(248,240,227,.86);
+      backdrop-filter: blur(18px);
+    }
+    .dock-inner {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 0;
+    }
+    .searchbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,250,241,.86);
+      border-radius: 999px;
+      padding: 0 15px;
+      box-shadow: 0 8px 28px rgba(79,32,25,.06);
+    }
+    .searchbox span { color: var(--vermilion); font-weight: 900; }
+    input[type="search"] {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      padding: 14px 0;
+      color: var(--ink);
+    }
+    .dock-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .mini-btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-soft);
+      color: var(--mahogany);
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .mini-btn.active { background: var(--mahogany); color: #fff8eb; }
+
+    .category-nav {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 0 13px;
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,250,241,.78);
+      color: var(--mahogany);
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cat-pill.active { background: var(--vermilion); color: #fff8eb; border-color: transparent; }
+
+    .atlas { padding: 54px 0 84px; }
+    .intro-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 34px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper-soft);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 34px);
+      backdrop-filter: blur(12px);
+    }
+    .panel h2, .category-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 62px);
+      letter-spacing: -.045em;
+      line-height: .95;
+    }
+    .panel p, .category-head p { color: var(--muted); line-height: 1.72; margin: 16px 0 0; }
+
+    .category-section {
+      scroll-margin-top: 150px;
+      margin-top: 44px;
+    }
+    .category-head {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    .category-meta {
+      color: var(--vermilion);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .signature {
+      position: relative;
+      height: 330px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: #dfcfb6;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.6);
+    }
+    .signature img { width: 100%; height: 118%; object-fit: cover; transform: translateY(var(--shift, 0)); filter: saturate(1.05); }
+    .signature::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(35,20,17,.64), transparent 62%);
+    }
+    .signature-label {
+      position: absolute;
+      z-index: 2;
+      left: 24px; bottom: 24px;
+      max-width: 360px;
+      color: #fff8eb;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .style-card {
+      overflow: hidden;
+      min-height: 100%;
+      border: 1px solid rgba(79,32,25,.12);
+      border-radius: 28px;
+      background: rgba(255,250,241,.82);
+      box-shadow: 0 18px 54px rgba(79,32,25,.1);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: opacity .55s ease, transform .55s ease, box-shadow .24s ease;
+    }
+    .style-card.revealed { opacity: 1; transform: translateY(0); }
+    .style-card:hover { box-shadow: 0 26px 76px rgba(79,32,25,.18); transform: translateY(-4px); }
+    .style-art {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(161,47,43,.18), rgba(201,139,0,.13)),
+        repeating-linear-gradient(45deg, rgba(79,32,25,.08), rgba(79,32,25,.08) 7px, rgba(255,255,255,.08) 7px, rgba(255,255,255,.08) 15px);
+    }
+    .style-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .style-card:hover .style-art img { transform: scale(1.045); }
+    .style-art::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(35,20,17,.55));
+      opacity: .72;
+    }
+    .badge {
+      position: absolute;
+      top: 14px; left: 14px; z-index: 2;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,250,241,.86);
+      color: var(--mahogany);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      max-width: calc(100% - 28px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .style-body { padding: 18px; display: grid; gap: 13px; }
+    .title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+    h3 { margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: -.025em; }
+    .num { color: var(--vermilion); font-weight: 900; font-size: 13px; }
+    .desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.62; }
+    .prompt-preview {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(79,32,25,.045);
+      color: var(--mahogany);
+      padding: 13px;
+      font-size: 12px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .card-actions button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 12px;
+      background: var(--mahogany);
+      color: #fff8eb;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .card-actions button.secondary { background: rgba(255,250,241,.88); color: var(--mahogany); }
+
+    .empty {
+      margin: 34px 0;
+      border: 1px dashed rgba(79,32,25,.24);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,250,241,.55);
+    }
+
+    dialog {
+      width: min(1040px, calc(100% - 28px));
+      border: 0;
+      border-radius: 34px;
+      padding: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow-strong);
+    }
+    dialog::backdrop { background: rgba(28,17,13,.58); backdrop-filter: blur(8px); }
+    .modal-grid { display: grid; grid-template-columns: .95fr 1.05fr; min-height: 620px; }
+    .modal-art { background: #dfcfb6; min-height: 420px; }
+    .modal-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-content { padding: clamp(22px, 4vw, 36px); display: grid; gap: 18px; align-content: start; }
+    .close-btn { justify-self: end; border: 0; background: rgba(79,32,25,.08); color: var(--mahogany); border-radius: 999px; padding: 9px 12px; font-weight: 900; }
+    .modal-content h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 58px); line-height: .95; letter-spacing: -.04em; }
+    .modal-prompt {
+      border: 1px solid var(--line);
+      background: rgba(79,32,25,.045);
+      border-radius: 20px;
+      padding: 16px;
+      color: var(--mahogany);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .related button { border: 1px solid var(--line); background: rgba(255,250,241,.82); border-radius: 16px; padding: 10px; color: var(--mahogany); font-size: 12px; font-weight: 800; text-align: left; }
+
+    .toast {
+      position: fixed;
+      left: 50%; bottom: 24px;
+      z-index: 80;
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      border-radius: 999px;
+      background: var(--mahogany);
+      color: #fff8eb;
+      padding: 13px 18px;
+      font-weight: 850;
+      box-shadow: 0 18px 52px rgba(35,20,17,.28);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0 54px;
+      color: var(--muted);
+    }
+    footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 980px) {
+      .hero { min-height: auto; padding-top: 34px; }
+      .hero-grid, .intro-panel, .category-head, .modal-grid { grid-template-columns: 1fr; }
+      .exhibit { min-height: 440px; }
+      .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .signature { height: 260px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      h1 { font-size: clamp(46px, 18vw, 72px); }
+      .hero-stats, .style-grid, .dock-inner { grid-template-columns: 1fr; }
+      .dock-actions { justify-content: stretch; }
+      .mini-btn { flex: 1; }
+      .exhibit { min-height: 330px; }
+      .exhibit-card.one { left: 0; top: 2%; width: 66%; height: 50%; }
+      .exhibit-card.two { right: 0; top: 20%; width: 48%; height: 42%; }
+      .exhibit-card.three { left: 10%; bottom: 2%; width: 56%; height: 38%; }
+      .exhibit-card.four { display: none; }
+      .motif-ring { width: 100px; height: 100px; }
+      .category-section { scroll-margin-top: 210px; }
+      dialog { width: 100%; height: 100%; max-height: 100%; border-radius: 0; }
+      .modal-art { min-height: 320px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="eyebrow">Gujarat craft atlas</div>
-      <h1>62 art styles from Gujarat, turned into a visual prompt library.</h1>
-      <p class="lead">A design-first website that maps folk painting, textile traditions, craft practices, architecture, performance, and ritual arts from Gujarat. Every card includes a reusable AI style prompt so any designer can borrow the visual language without losing its roots.</p>
-      <div class="hero-grid">
-        <div class="glass hero-card">
-          <strong>What this is</strong>
-          <p class="lead" style="font-size:16px;margin:14px 0 0;max-width:none;">Browse all major styles, inspect their visual DNA, and copy prompts to infuse them into brand systems, packaging, illustrations, spatial concepts, interfaces, campaign art, editorial layouts, and generative-image workflows.</p>
-          <div class="pillbar">
-            <div class="pill">Folk painting</div><div class="pill">Textile systems</div><div class="pill">Embroidery grammars</div><div class="pill">Architectural motifs</div><div class="pill">Ritual surfaces</div><div class="pill">AI-ready prompts</div>
+  <div class="site-shell">
+    <header class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Gujarat craft atlas</div>
+          <h1>62 living traditions. Infinite design prompts.</h1>
+          <p class="lead">Gujjudesign is a premium visual atlas for designers, researchers, founders, and AI creators exploring Gujarat's folk art, textiles, craft materials, architecture, performance culture, and ritual surfaces.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#atlas">Explore the atlas</a>
+            <button class="btn secondary" id="heroRandom" type="button">Surprise me</button>
+          </div>
+          <div class="hero-stats" aria-label="Atlas statistics">
+            <div class="stat"><strong>62</strong><span>art, craft, textile, architecture, performance, and ritual styles</span></div>
+            <div class="stat"><strong>6</strong><span>curated cultural design categories</span></div>
+            <div class="stat"><strong>1-click</strong><span>AI-ready visual language prompts</span></div>
           </div>
         </div>
-        <div class="stats">
-          <div class="glass stat"><strong>62</strong><span>Styles mapped</span></div>
-          <div class="glass stat"><strong>6</strong><span>Major categories</span></div>
-          <div class="glass stat"><strong>1-click</strong><span>Prompt copy</span></div>
-          <div class="glass stat"><strong>Visual</strong><span>Gallery-first browse</span></div>
+        <div class="exhibit" aria-hidden="true">
+          <div class="motif-ring"></div>
+          <figure class="exhibit-card one"><img src="images/08-patola-double-ikat-weaving.png" alt="" /><span>Patola geometry</span></figure>
+          <figure class="exhibit-card two"><img src="images/33-lippan-kaam.png" alt="" /><span>Lippan relief</span></figure>
+          <figure class="exhibit-card three"><img src="images/47-stepwell-architecture-vav.png" alt="" /><span>Stepwell depth</span></figure>
+          <figure class="exhibit-card four"><img src="images/21-kutch-embroidery.png" alt="" /><span>Kutch mirrorwork</span></figure>
+        </div>
+      </div>
+    </header>
+
+    <nav class="control-dock" aria-label="Atlas controls">
+      <div class="dock-inner">
+        <label class="searchbox" for="search"><span>⌕</span><input id="search" type="search" placeholder="Search styles, motifs, materials, communities, prompts…" autocomplete="off" /></label>
+        <div class="dock-actions">
+          <button class="mini-btn active" id="showAll" type="button">Show all</button>
+          <button class="mini-btn" id="randomStyle" type="button">Random style</button>
+          <button class="mini-btn" id="copyCollection" type="button">Copy collection brief</button>
+        </div>
+      </div>
+      <div class="category-nav" id="categoryNav"></div>
+    </nav>
+
+    <main id="atlas" class="atlas">
+      <div class="wrap">
+        <section class="intro-panel" aria-label="About this atlas">
+          <div class="panel">
+            <div class="category-meta">Living archive</div>
+            <h2>From heritage grammar to modern creative systems.</h2>
+            <p>Each card treats a Gujarati tradition as a design language: motifs, materials, color behavior, composition, texture, and cultural context are translated into a reusable prompt.</p>
+          </div>
+          <div class="panel">
+            <div class="category-meta">Built for AI workflows</div>
+            <h2>Copy, remix, prototype, refine.</h2>
+            <p>Use the prompts as starting points for brand worlds, product surfaces, interiors, campaign visuals, editorial design, image generation, and interface concepts — then refine with your own subject, palette, and medium.</p>
+          </div>
+        </section>
+        <div id="resultsMeta" class="category-meta"></div>
+        <div id="sections"></div>
+        <div id="empty" class="empty" hidden>No styles match that search. Try a motif like “mirror”, “stone”, “dance”, “ikat”, or “ritual”.</div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Gujjudesign — Gujarat Art Styles Atlas</span>
+        <span>A visual reference for designers, researchers, and AI creators.</span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="styleModal" aria-label="Style details">
+    <div class="modal-grid">
+      <div class="modal-art"><img id="modalImage" alt="" /></div>
+      <div class="modal-content">
+        <button class="close-btn" id="closeModal" type="button">Close ×</button>
+        <div class="category-meta" id="modalCategory"></div>
+        <h2 id="modalTitle"></h2>
+        <p class="desc" id="modalDesc"></p>
+        <div class="modal-prompt" id="modalPrompt"></div>
+        <div class="card-actions"><button id="modalCopy" type="button">Copy prompt</button><button id="modalUse" class="secondary" type="button">Copy style brief</button></div>
+        <div>
+          <div class="category-meta">Related styles</div>
+          <div class="related" id="relatedStyles"></div>
         </div>
       </div>
     </div>
-  </header>
-  <section class="concept-strip">
-    <article class="glass concept-card">
-      <svg viewBox="0 0 320 120" aria-hidden="true">
-        <defs>
-          <linearGradient id="g1" x1="0" x2="1">
-            <stop offset="0%" stop-color="#a12f2b" />
-            <stop offset="100%" stop-color="#c98b00" />
-          </linearGradient>
-        </defs>
-        <rect x="12" y="12" width="296" height="96" rx="18" fill="rgba(161,47,43,.05)" stroke="rgba(79,32,25,.12)"/>
-        <circle cx="64" cy="60" r="22" fill="url(#g1)" opacity=".9"/>
-        <circle cx="112" cy="60" r="10" fill="#fff" opacity=".85"/>
-        <circle cx="144" cy="60" r="6" fill="#a12f2b"/>
-        <path d="M175 38 C215 16, 255 16, 290 38" stroke="#a12f2b" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M175 60 C215 38, 255 38, 290 60" stroke="#c98b00" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M175 82 C215 60, 255 60, 290 82" stroke="#4f2019" stroke-width="4" fill="none" stroke-linecap="round"/>
-      </svg>
-      <h4>Motif grammar</h4>
-      <p>Quick concept graphics highlight how dots, mirrors, waves, lattices, shrine layouts, and textile repeats work as reusable visual systems.</p>
-    </article>
-    <article class="glass concept-card">
-      <svg viewBox="0 0 320 120" aria-hidden="true">
-        <rect x="20" y="18" width="60" height="84" rx="16" fill="#a12f2b" opacity=".14"/>
-        <rect x="92" y="18" width="60" height="84" rx="16" fill="#c98b00" opacity=".18"/>
-        <rect x="164" y="18" width="60" height="84" rx="16" fill="#4f2019" opacity=".12"/>
-        <rect x="236" y="18" width="60" height="84" rx="16" fill="#a12f2b" opacity=".08"/>
-        <path d="M50 38 L50 82" stroke="#a12f2b" stroke-width="5" stroke-linecap="round"/>
-        <path d="M122 28 Q92 60 122 92" stroke="#c98b00" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M194 30 L214 60 L194 90 L174 60 Z" fill="none" stroke="#4f2019" stroke-width="4"/>
-        <circle cx="266" cy="60" r="22" fill="none" stroke="#a12f2b" stroke-width="4" stroke-dasharray="4 8"/>
-      </svg>
-      <h4>Material translation</h4>
-      <p>From cloth to interface, these SVG cues translate tactile craft logic into fast-loading visual signposts that support the prose.</p>
-    </article>
-    <article class="glass concept-card">
-      <svg viewBox="0 0 320 120" aria-hidden="true">
-        <path d="M40 88 L90 34 L140 88" fill="none" stroke="#4f2019" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M160 88 L160 34 L210 34 L210 88" fill="none" stroke="#a12f2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M238 88 C238 40, 292 40, 292 88" fill="none" stroke="#c98b00" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="90" cy="34" r="8" fill="#c98b00"/>
-        <circle cx="210" cy="34" r="8" fill="#a12f2b"/>
-        <circle cx="292" cy="88" r="8" fill="#4f2019"/>
-      </svg>
-      <h4>Concept before image</h4>
-      <p>Going forward, I can pair rich writing with lightweight SVG concept graphics first, then layer in heavier images only where they add value.</p>
-    </article>
-  </section>
-  <div class="toolbar">
-    <div class="toolbar-inner">
-      <input id="search" placeholder="Search styles, motifs, materials, communities..." />
-      <select id="category"><option value="">All categories</option></select>
-    </div>
-  </div>
-  <main>
-    <div id="resultsMeta" class="results-meta"></div>
-    <section id="grid" class="grid"></section>
-    <div id="empty" class="empty" hidden>No styles match that filter.</div>
-    <div id="loadMoreWrap" class="load-more-wrap" hidden>
-      <button id="loadMoreBtn" class="load-more secondary">Load more styles</button>
-    </div>
-  </main>
-  <footer>Built in the workspace as a Gujarat visual style reference. Use prompts as a starting point, then refine with specific color palettes, materials, subjects, and composition requirements for your own AI design workflows.</footer>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
   <script>
+    const CATEGORY_COPY = {
+      'Folk & Painting Traditions': 'Ritual murals, devotional cloths, tribal geometry, and storytelling surfaces that turn walls and textiles into living narrative fields.',
+      'Textile & Surface Design Traditions': 'Dye, weave, stitch, mirror, thread, and resist techniques that define Gujarat as a laboratory of pattern systems.',
+      'Craft & Material Arts': 'Mud, mirror, clay, wood, stone, metal, bamboo, leather, bead, and cane practices translated into tactile design cues.',
+      'Architectural & Sculptural Styles': 'Stepwells, temples, havelis, jalis, gateways, and stone ornament that shape light, shadow, depth, and threshold.',
+      'Performing & Visual Culture': 'Dance, theatre, puppetry, costume, rhythm, and communal spectacle as kinetic visual language.',
+      'Ritual & Decorative Arts': 'Thresholds, floors, hangings, sacred cloths, and auspicious symbols designed for ceremony and welcome.'
+    };
+
     let DATA = [];
-    let filteredItems = [];
-    let visibleCount = 0;
-    const MOBILE_BATCH = 6;
-    const DESKTOP_BATCH = 12;
-    const grid = document.getElementById('grid');
+    let activeCategory = '';
+    let query = '';
+    const sectionsRoot = document.getElementById('sections');
+    const nav = document.getElementById('categoryNav');
     const search = document.getElementById('search');
-    const category = document.getElementById('category');
     const empty = document.getElementById('empty');
     const resultsMeta = document.getElementById('resultsMeta');
-    const loadMoreWrap = document.getElementById('loadMoreWrap');
-    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const toast = document.getElementById('toast');
+    const modal = document.getElementById('styleModal');
+    let toastTimer;
+    let revealObserver;
+    let activeModalItem = null;
 
-    function isMobile() {
-      return window.matchMedia('(max-width: 900px)').matches;
+    const normalize = value => String(value || '').toLowerCase();
+    const categories = () => [...new Set(DATA.map(item => item.category))];
+    const slug = value => normalize(value).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+    function showToast(message = 'Copied') {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
     }
 
-    function getBatchSize() {
-      return isMobile() ? MOBILE_BATCH : DESKTOP_BATCH;
+    async function copyText(text, message) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      showToast(message);
     }
 
-    function copyPrompt(text, btn){
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.textContent; btn.textContent = 'Copied';
-        setTimeout(() => btn.textContent = old, 1400);
+    function itemMatches(item) {
+      const hay = normalize(`${item.name} ${item.category} ${item.desc} ${item.prompt}`);
+      return !query || hay.includes(query);
+    }
+
+    function renderNav() {
+      nav.innerHTML = '';
+      categories().forEach(category => {
+        const button = document.createElement('button');
+        button.className = `cat-pill${activeCategory === category ? ' active' : ''}`;
+        button.type = 'button';
+        button.textContent = `${category} · ${DATA.filter(item => item.category === category).length}`;
+        button.addEventListener('click', () => {
+          activeCategory = category;
+          document.getElementById(`cat-${slug(category)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          renderNav();
+        });
+        nav.appendChild(button);
       });
     }
 
-    function buildCard(item) {
+    function buildCard(item, index) {
       const card = document.createElement('article');
-      card.className = 'card glass';
-      const imgError = `this.style.display='none';`;
-      card.innerHTML = `
-        <div class="art">
-          <div class="badge">${item.category}</div>
-          <img data-src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" onerror="${imgError}" />
-        </div>
-        <div class="content">
-          <div class="title-row"><h3>${item.name}</h3><div class="num">${String(item.id).padStart(2,'0')}</div></div>
-          <div class="desc">${item.desc}</div>
-          <div class="prompt">${item.prompt}</div>
-          <div class="actions">
-            <button data-prompt="${item.prompt.replace(/"/g,'&quot;')}">Copy prompt</button>
-            <button class="secondary" data-style="${item.name.replace(/"/g,'&quot;')}">Use style</button>
-          </div>
-        </div>`;
-      const [copyBtn, useBtn] = card.querySelectorAll('button');
-      copyBtn.onclick = () => copyPrompt(item.prompt, copyBtn);
-      useBtn.onclick = () => copyPrompt(`Create a design using ${item.name} from Gujarat as the primary visual language. ${item.prompt}`, useBtn);
-      const img = card.querySelector('img');
-      if (img) {
-        img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
-      }
+      card.className = 'style-card';
+      card.style.transitionDelay = `${Math.min(index % 9, 8) * 35}ms`;
+
+      const art = document.createElement('div');
+      art.className = 'style-art';
+      const badge = document.createElement('div');
+      badge.className = 'badge';
+      badge.textContent = item.category;
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.name;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.onerror = () => { img.style.display = 'none'; };
+      art.append(badge, img);
+
+      const body = document.createElement('div');
+      body.className = 'style-body';
+      const titleRow = document.createElement('div');
+      titleRow.className = 'title-row';
+      const title = document.createElement('h3');
+      title.textContent = item.name;
+      const num = document.createElement('div');
+      num.className = 'num';
+      num.textContent = String(item.id).padStart(2, '0');
+      titleRow.append(title, num);
+      const desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = item.desc;
+      const prompt = document.createElement('p');
+      prompt.className = 'prompt-preview';
+      prompt.textContent = item.prompt;
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.textContent = 'Copy prompt';
+      copy.addEventListener('click', event => { event.stopPropagation(); copyText(item.prompt, 'Prompt copied'); });
+      const detail = document.createElement('button');
+      detail.type = 'button';
+      detail.className = 'secondary';
+      detail.textContent = 'View details';
+      detail.addEventListener('click', event => { event.stopPropagation(); openModal(item); });
+      actions.append(copy, detail);
+      body.append(titleRow, desc, prompt, actions);
+      card.append(art, body);
+      card.addEventListener('click', () => openModal(item));
       return card;
     }
 
-    function hydrateVisibleImages() {
-      const imgs = [...document.querySelectorAll('img[data-src]')];
-      const io = new IntersectionObserver((entries) => {
+    function renderSections() {
+      sectionsRoot.innerHTML = '';
+      const matching = DATA.filter(itemMatches);
+      empty.hidden = matching.length !== 0;
+      resultsMeta.textContent = matching.length === DATA.length
+        ? `Showing all ${DATA.length} styles across ${categories().length} categories`
+        : `Showing ${matching.length} matching style${matching.length === 1 ? '' : 's'}`;
+
+      categories().forEach(category => {
+        const items = DATA.filter(item => item.category === category && itemMatches(item));
+        if (!items.length) return;
+        const first = items[0];
+        const section = document.createElement('section');
+        section.className = 'category-section';
+        section.id = `cat-${slug(category)}`;
+        section.dataset.category = category;
+        section.innerHTML = `
+          <div class="category-head">
+            <div>
+              <div class="category-meta">${items.length} style${items.length === 1 ? '' : 's'}</div>
+              <h2>${category}</h2>
+              <p>${CATEGORY_COPY[category] || 'A curated set of Gujarati visual traditions and reusable design prompts.'}</p>
+            </div>
+            <div class="signature">
+              <img src="${first.image}" alt="${first.name}" loading="lazy" decoding="async" />
+              <div class="signature-label">Signature reference: ${first.name}</div>
+            </div>
+          </div>
+          <div class="style-grid"></div>`;
+        const grid = section.querySelector('.style-grid');
+        items.forEach((item, index) => grid.appendChild(buildCard(item, index)));
+        sectionsRoot.appendChild(section);
+      });
+      observeCards();
+      renderNav();
+    }
+
+    function observeCards() {
+      revealObserver?.disconnect();
+      revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
-          const img = entry.target;
-          img.src = img.dataset.src;
-          img.removeAttribute('data-src');
-          io.unobserve(img);
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
         });
-      }, { rootMargin: '300px 0px' });
-      imgs.forEach(img => io.observe(img));
+      }, { threshold: .08, rootMargin: '80px 0px' });
+      document.querySelectorAll('.style-card').forEach(card => revealObserver.observe(card));
     }
 
-    function updateMeta() {
-      const total = filteredItems.length;
-      resultsMeta.textContent = total
-        ? `Showing ${Math.min(visibleCount, total)} of ${total} styles${isMobile() ? ' — more load as you scroll or tap below' : ''}`
-        : '';
-      loadMoreWrap.hidden = visibleCount >= total || total === 0;
-    }
-
-    function render(reset = true){
-      const q = search.value.toLowerCase().trim();
-      const cat = category.value;
-      filteredItems = DATA.filter(item => {
-        const hay = `${item.name} ${item.category} ${item.desc} ${item.prompt}`.toLowerCase();
-        return (!q || hay.includes(q)) && (!cat || item.category === cat);
+    function openModal(item) {
+      activeModalItem = item;
+      document.getElementById('modalImage').src = item.image;
+      document.getElementById('modalImage').alt = item.name;
+      document.getElementById('modalCategory').textContent = `${item.category} · #${String(item.id).padStart(2, '0')}`;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalPrompt').textContent = item.prompt;
+      const related = DATA.filter(candidate => candidate.category === item.category && candidate.id !== item.id).slice(0, 3);
+      const relatedRoot = document.getElementById('relatedStyles');
+      relatedRoot.innerHTML = '';
+      related.forEach(candidate => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = candidate.name;
+        button.addEventListener('click', () => openModal(candidate));
+        relatedRoot.appendChild(button);
       });
-      if (reset) {
-        visibleCount = Math.min(getBatchSize(), filteredItems.length);
-      }
-      grid.innerHTML = '';
-      empty.hidden = filteredItems.length !== 0;
-      filteredItems.slice(0, visibleCount).forEach(item => grid.appendChild(buildCard(item)));
-      hydrateVisibleImages();
-      updateMeta();
+      if (!modal.open) modal.showModal();
     }
 
-    function loadMore() {
-      const nextCount = Math.min(visibleCount + getBatchSize(), filteredItems.length);
-      filteredItems.slice(visibleCount, nextCount).forEach(item => grid.appendChild(buildCard(item)));
-      visibleCount = nextCount;
-      hydrateVisibleImages();
-      updateMeta();
+    function randomItem() {
+      const pool = DATA.filter(itemMatches);
+      return pool[Math.floor(Math.random() * pool.length)] || DATA[Math.floor(Math.random() * DATA.length)];
     }
 
-    loadMoreBtn.addEventListener('click', loadMore);
-
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!isMobile() || ticking || loadMoreWrap.hidden) return;
-      ticking = true;
+    function surprise() {
+      const item = randomItem();
+      if (!item) return;
+      activeCategory = item.category;
+      query = '';
+      search.value = '';
+      renderSections();
       requestAnimationFrame(() => {
-        const rect = loadMoreWrap.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 180) loadMore();
-        ticking = false;
+        document.getElementById(`cat-${slug(item.category)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => openModal(item), 500);
+      });
+    }
+
+    function updateActiveCategoryOnScroll() {
+      const sections = [...document.querySelectorAll('.category-section')];
+      const current = sections.find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= 190 && rect.bottom > 190;
+      });
+      if (current && current.dataset.category !== activeCategory) {
+        activeCategory = current.dataset.category;
+        renderNav();
+      }
+    }
+
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.signature img').forEach(img => {
+          const rect = img.parentElement.getBoundingClientRect();
+          const shift = Math.max(-34, Math.min(34, (window.innerHeight / 2 - rect.top) * .035));
+          img.style.setProperty('--shift', `${shift}px`);
+        });
+        updateActiveCategoryOnScroll();
+        scrollTick = false;
       });
     }, { passive: true });
 
-    window.addEventListener('resize', () => updateMeta());
-
-    fetch('data/styles.json').then(r => r.json()).then(data => {
-      DATA = data;
-      [...new Set(DATA.map(d => d.category))].sort().forEach(c => {
-        const o = document.createElement('option'); o.value = c; o.textContent = c; category.appendChild(o);
-      });
-      render(true);
+    let searchTimer;
+    search.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        query = normalize(search.value.trim());
+        activeCategory = '';
+        renderSections();
+      }, 180);
     });
-    search.addEventListener('input', () => render(true));
-    category.addEventListener('change', () => render(true));
+
+    document.getElementById('showAll').addEventListener('click', () => {
+      activeCategory = '';
+      query = '';
+      search.value = '';
+      renderSections();
+      document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('randomStyle').addEventListener('click', surprise);
+    document.getElementById('heroRandom').addEventListener('click', surprise);
+    document.getElementById('copyCollection').addEventListener('click', () => {
+      copyText('Create a premium visual design system inspired by Gujarat art traditions: folk painting, Bandhani, Patola, Ajrakh, Kutch embroidery, Lippan Kaam, stepwell architecture, jali lattice, Garba movement, torans, rangoli, and Pichwai devotional cloth. Blend heritage motifs with modern editorial composition, warm cream paper, vermilion, saffron, indigo, mahogany, tactile textile texture, and museum-quality craft detail.', 'Collection brief copied');
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.close());
+    document.getElementById('modalCopy').addEventListener('click', () => activeModalItem && copyText(activeModalItem.prompt, 'Prompt copied'));
+    document.getElementById('modalUse').addEventListener('click', () => activeModalItem && copyText(`Create a design using ${activeModalItem.name} from Gujarat as the primary visual language. ${activeModalItem.prompt}`, 'Style brief copied'));
+    modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+
+    fetch('data/styles.json')
+      .then(response => response.json())
+      .then(data => {
+        DATA = data;
+        renderSections();
+      })
+      .catch(error => {
+        console.error(error);
+        empty.hidden = false;
+        empty.textContent = 'Could not load the atlas data. Check data/styles.json.';
+      });
   </script>
 </body>
 </html>
