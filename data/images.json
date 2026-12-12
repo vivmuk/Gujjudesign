@@ -1,0 +1,498 @@
+{
+ "01-pithora-painting": {
+  "thumb": "images/thumb/01-pithora-painting.webp",
+  "full": "images/full/01-pithora-painting.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "02-mata-ni-pachedi": {
+  "thumb": "images/thumb/02-mata-ni-pachedi.webp",
+  "full": "images/full/02-mata-ni-pachedi.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "03-warli-painting": {
+  "thumb": "images/thumb/03-warli-painting.webp",
+  "full": "images/full/03-warli-painting.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "04-tribal-wall-painting-rathwa-bhil": {
+  "thumb": "images/thumb/04-tribal-wall-painting-rathwa-bhil.webp",
+  "full": "images/full/04-tribal-wall-painting-rathwa-bhil.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "05-sanjhi-style-ritual-floor-wall-art": {
+  "thumb": "images/thumb/05-sanjhi-style-ritual-floor-wall-art.webp",
+  "full": "images/full/05-sanjhi-style-ritual-floor-wall-art.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "06-bandhani-bandhej-tie-dye": {
+  "thumb": "images/thumb/06-bandhani-bandhej-tie-dye.webp",
+  "full": "images/full/06-bandhani-bandhej-tie-dye.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "07-leheriya": {
+  "thumb": "images/thumb/07-leheriya.webp",
+  "full": "images/full/07-leheriya.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "08-patola-double-ikat-weaving": {
+  "thumb": "images/thumb/08-patola-double-ikat-weaving.webp",
+  "full": "images/full/08-patola-double-ikat-weaving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "09-single-ikat-rajkot-ikat": {
+  "thumb": "images/thumb/09-single-ikat-rajkot-ikat.webp",
+  "full": "images/full/09-single-ikat-rajkot-ikat.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "10-ajrakh-block-printing": {
+  "thumb": "images/thumb/10-ajrakh-block-printing.webp",
+  "full": "images/full/10-ajrakh-block-printing.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "11-batik-gujarat-adaptation": {
+  "thumb": "images/thumb/11-batik-gujarat-adaptation.webp",
+  "full": "images/full/11-batik-gujarat-adaptation.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "12-rogan-painting": {
+  "thumb": "images/thumb/12-rogan-painting.webp",
+  "full": "images/full/12-rogan-painting.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "13-kalamkari-gujarat-trade-influenced-variant": {
+  "thumb": "images/thumb/13-kalamkari-gujarat-trade-influenced-variant.webp",
+  "full": "images/full/13-kalamkari-gujarat-trade-influenced-variant.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "14-mashru-weaving": {
+  "thumb": "images/thumb/14-mashru-weaving.webp",
+  "full": "images/full/14-mashru-weaving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "15-tangaliya-weaving": {
+  "thumb": "images/thumb/15-tangaliya-weaving.webp",
+  "full": "images/full/15-tangaliya-weaving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "16-vankar-weaving": {
+  "thumb": "images/thumb/16-vankar-weaving.webp",
+  "full": "images/full/16-vankar-weaving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "17-khadi": {
+  "thumb": "images/thumb/17-khadi.webp",
+  "full": "images/full/17-khadi.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "18-zari-embroidery": {
+  "thumb": "images/thumb/18-zari-embroidery.webp",
+  "full": "images/full/18-zari-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "19-aari-embroidery": {
+  "thumb": "images/thumb/19-aari-embroidery.webp",
+  "full": "images/full/19-aari-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "20-mochi-embroidery": {
+  "thumb": "images/thumb/20-mochi-embroidery.webp",
+  "full": "images/full/20-mochi-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "21-kutch-embroidery": {
+  "thumb": "images/thumb/21-kutch-embroidery.webp",
+  "full": "images/full/21-kutch-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "22-rabari-embroidery": {
+  "thumb": "images/thumb/22-rabari-embroidery.webp",
+  "full": "images/full/22-rabari-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "23-ahir-embroidery": {
+  "thumb": "images/thumb/23-ahir-embroidery.webp",
+  "full": "images/full/23-ahir-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "24-sodha-rajput-embroidery": {
+  "thumb": "images/thumb/24-sodha-rajput-embroidery.webp",
+  "full": "images/full/24-sodha-rajput-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "25-meghwal-embroidery": {
+  "thumb": "images/thumb/25-meghwal-embroidery.webp",
+  "full": "images/full/25-meghwal-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "26-mutwa-embroidery": {
+  "thumb": "images/thumb/26-mutwa-embroidery.webp",
+  "full": "images/full/26-mutwa-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "27-soof-embroidery": {
+  "thumb": "images/thumb/27-soof-embroidery.webp",
+  "full": "images/full/27-soof-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "28-pakko-embroidery": {
+  "thumb": "images/thumb/28-pakko-embroidery.webp",
+  "full": "images/full/28-pakko-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "29-kharek-embroidery": {
+  "thumb": "images/thumb/29-kharek-embroidery.webp",
+  "full": "images/full/29-kharek-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "30-mirror-work-shisha-embroidery": {
+  "thumb": "images/thumb/30-mirror-work-shisha-embroidery.webp",
+  "full": "images/full/30-mirror-work-shisha-embroidery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "31-appliqu\u00e9-work-katab": {
+  "thumb": "images/thumb/31-appliqu\u00e9-work-katab.webp",
+  "full": "images/full/31-appliqu\u00e9-work-katab.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "32-patchwork-textile-art": {
+  "thumb": "images/thumb/32-patchwork-textile-art.webp",
+  "full": "images/full/32-patchwork-textile-art.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "33-lippan-kaam": {
+  "thumb": "images/thumb/33-lippan-kaam.webp",
+  "full": "images/full/33-lippan-kaam.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "34-terracotta-pottery": {
+  "thumb": "images/thumb/34-terracotta-pottery.webp",
+  "full": "images/full/34-terracotta-pottery.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "35-clay-idol-making": {
+  "thumb": "images/thumb/35-clay-idol-making.webp",
+  "full": "images/full/35-clay-idol-making.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "36-wood-carving-saurashtra-kutch": {
+  "thumb": "images/thumb/36-wood-carving-saurashtra-kutch.webp",
+  "full": "images/full/36-wood-carving-saurashtra-kutch.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "37-stone-carving": {
+  "thumb": "images/thumb/37-stone-carving.webp",
+  "full": "images/full/37-stone-carving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "38-marble-carving": {
+  "thumb": "images/thumb/38-marble-carving.webp",
+  "full": "images/full/38-marble-carving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "39-lacquer-work-lac-turned-wood": {
+  "thumb": "images/thumb/39-lacquer-work-lac-turned-wood.webp",
+  "full": "images/full/39-lacquer-work-lac-turned-wood.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "40-metal-craft-brass-bell-metal": {
+  "thumb": "images/thumb/40-metal-craft-brass-bell-metal.webp",
+  "full": "images/full/40-metal-craft-brass-bell-metal.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "41-copper-bell-making-kutch": {
+  "thumb": "images/thumb/41-copper-bell-making-kutch.webp",
+  "full": "images/full/41-copper-bell-making-kutch.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "42-silver-jewelry-craft-kutchi-tribal": {
+  "thumb": "images/thumb/42-silver-jewelry-craft-kutchi-tribal.webp",
+  "full": "images/full/42-silver-jewelry-craft-kutchi-tribal.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "43-beadwork-torans-ornaments": {
+  "thumb": "images/thumb/43-beadwork-torans-ornaments.webp",
+  "full": "images/full/43-beadwork-torans-ornaments.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "44-leather-craft-footwear-bags": {
+  "thumb": "images/thumb/44-leather-craft-footwear-bags.webp",
+  "full": "images/full/44-leather-craft-footwear-bags.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "45-bamboo-craft": {
+  "thumb": "images/thumb/45-bamboo-craft.webp",
+  "full": "images/full/45-bamboo-craft.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "46-cane-weaving": {
+  "thumb": "images/thumb/46-cane-weaving.webp",
+  "full": "images/full/46-cane-weaving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "47-stepwell-architecture-vav": {
+  "thumb": "images/thumb/47-stepwell-architecture-vav.webp",
+  "full": "images/full/47-stepwell-architecture-vav.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "48-maru-gurjara-temple-architecture": {
+  "thumb": "images/thumb/48-maru-gurjara-temple-architecture.webp",
+  "full": "images/full/48-maru-gurjara-temple-architecture.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "49-jain-temple-marble-art": {
+  "thumb": "images/thumb/49-jain-temple-marble-art.webp",
+  "full": "images/full/49-jain-temple-marble-art.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "50-haveli-wood-architecture": {
+  "thumb": "images/thumb/50-haveli-wood-architecture.webp",
+  "full": "images/full/50-haveli-wood-architecture.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "51-islamic-geometric-indo-saracenic-design": {
+  "thumb": "images/thumb/51-islamic-geometric-indo-saracenic-design.webp",
+  "full": "images/full/51-islamic-geometric-indo-saracenic-design.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "52-torana-ceremonial-gateways": {
+  "thumb": "images/thumb/52-torana-ceremonial-gateways.webp",
+  "full": "images/full/52-torana-ceremonial-gateways.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "53-jali-lattice-stone-carving": {
+  "thumb": "images/thumb/53-jali-lattice-stone-carving.webp",
+  "full": "images/full/53-jali-lattice-stone-carving.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "54-garba-dance-costume-art": {
+  "thumb": "images/thumb/54-garba-dance-costume-art.webp",
+  "full": "images/full/54-garba-dance-costume-art.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "55-dandiya-raas": {
+  "thumb": "images/thumb/55-dandiya-raas.webp",
+  "full": "images/full/55-dandiya-raas.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "56-bhavai-folk-theatre": {
+  "thumb": "images/thumb/56-bhavai-folk-theatre.webp",
+  "full": "images/full/56-bhavai-folk-theatre.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "57-puppetry-kathputli-regional-forms": {
+  "thumb": "images/thumb/57-puppetry-kathputli-regional-forms.webp",
+  "full": "images/full/57-puppetry-kathputli-regional-forms.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "58-folk-costume-design": {
+  "thumb": "images/thumb/58-folk-costume-design.webp",
+  "full": "images/full/58-folk-costume-design.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "59-rangoli-sathiya-patterns": {
+  "thumb": "images/thumb/59-rangoli-sathiya-patterns.webp",
+  "full": "images/full/59-rangoli-sathiya-patterns.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "60-mandana-style-floor-art": {
+  "thumb": "images/thumb/60-mandana-style-floor-art.webp",
+  "full": "images/full/60-mandana-style-floor-art.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "61-toran-decorative-door-hangings": {
+  "thumb": "images/thumb/61-toran-decorative-door-hangings.webp",
+  "full": "images/full/61-toran-decorative-door-hangings.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ },
+ "62-pichwai": {
+  "thumb": "images/thumb/62-pichwai.webp",
+  "full": "images/full/62-pichwai.webp",
+  "w": 620,
+  "h": 775,
+  "fw": 1400,
+  "fh": 1750
+ }
+}

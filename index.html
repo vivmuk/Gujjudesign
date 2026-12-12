@@ -570,7 +570,51 @@
       dialog { width: 100%; height: 100%; max-height: 100%; border-radius: 0; }
       .related { grid-template-columns: 1fr; }
     }
+
+    /* ---- v2: perceived speed, focus, and exhibit navigation ---- */
+    .style-art img, .hero-tile img, .signature img, .modal-art img { background: #17130f; }
+    .style-art img { opacity: 0; transition: opacity .5s ease, transform .65s ease, filter .65s ease; }
+    .style-art img.is-loaded { opacity: 1; }
+    .style-card { cursor: pointer; }
+    .style-card:focus-visible, .cat-pill:focus-visible, .mini-btn:focus-visible,
+    .btn:focus-visible, .searchbox input:focus-visible, dialog button:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 3px;
+    }
+    .searchbox:focus-within { border-color: rgba(241,185,79,.55); box-shadow: 0 0 0 3px rgba(241,185,79,.12); }
+    .dock-count { color: var(--dim); font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .dock-count strong { color: var(--gold); }
+    .modal-art { position: relative; }
+    .modal-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; padding: 14px; z-index: 3;
+      background: linear-gradient(0deg, rgba(0,0,0,.72), transparent); }
+    .modal-nav button { border: 1px solid rgba(255,244,223,.28); background: rgba(17,16,14,.72);
+      color: var(--text); border-radius: 999px; padding: 9px 15px; font: inherit; font-size: 13px;
+      font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); }
+    .modal-nav button:hover { border-color: rgba(241,185,79,.6); color: #fff4df; }
+    .modal-count { color: rgba(255,244,223,.72); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+    .related button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+      .style-card, .style-card.revealed, .style-card:hover { transition: none; transform: none; }
+      .style-art img, .style-card:hover .style-art img, .hero-tile img, .hero-tile:hover img { transition: none; transform: none; }
+      .signature img { transform: none !important; }
+    }
+    @media (max-width: 720px) {
+      .style-card, .style-card:nth-child(5n + 1), .style-card:nth-child(5n + 2) { min-height: 460px; }
+      .modal-nav button { padding: 8px 12px; font-size: 12px; }
+      .hero-actions { flex-wrap: wrap; }
+      .dock-inner { gap: 8px; }
+      .dock-actions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .dock-actions::-webkit-scrollbar { display: none; }
+      .dock-actions .mini-btn { flex: 0 0 auto; white-space: nowrap; padding: 8px 12px; }
+      .dock-count { flex: 0 0 auto; font-size: 11px; }
+      .category-nav { gap: 8px; padding-bottom: 4px; }
+      .cat-pill { flex: 0 0 auto; white-space: nowrap; }
+      .stat span { color: rgba(255,244,223,.66); }
+    }
   </style>
+  <link rel="preload" as="image" href="images/thumb/08-patola-double-ikat-weaving.webp" fetchpriority="high" />
+  <link rel="preload" as="fetch" href="data/styles.json" crossorigin />
 </head>
 <body>
   <div class="site-shell">
@@ -600,10 +644,10 @@
         </div>
         <div class="gallery-stack" aria-hidden="true">
           <div class="orbital"></div>
-          <figure class="hero-tile one"><img src="images/08-patola-double-ikat-weaving.png" alt="" /><span>Patola double ikat geometry</span></figure>
-          <figure class="hero-tile two"><img src="images/33-lippan-kaam.png" alt="" /><span>Lippan mirror relief</span></figure>
-          <figure class="hero-tile three"><img src="images/47-stepwell-architecture-vav.png" alt="" /><span>Stepwell shadow architecture</span></figure>
-          <figure class="hero-tile four"><img src="images/21-kutch-embroidery.png" alt="" /><span>Kutch embroidered light</span></figure>
+          <figure class="hero-tile one"><img src="images/thumb/08-patola-double-ikat-weaving.webp" width="620" height="775" alt="" fetchpriority="high" decoding="async" /><span>Patola double ikat geometry</span></figure>
+          <figure class="hero-tile two"><img src="images/thumb/33-lippan-kaam.webp" width="620" height="775" alt="" decoding="async" /><span>Lippan mirror relief</span></figure>
+          <figure class="hero-tile three"><img src="images/thumb/47-stepwell-architecture-vav.webp" width="620" height="775" alt="" loading="lazy" decoding="async" /><span>Stepwell shadow architecture</span></figure>
+          <figure class="hero-tile four"><img src="images/thumb/21-kutch-embroidery.webp" width="620" height="775" alt="" loading="lazy" decoding="async" /><span>Kutch embroidered light</span></figure>
         </div>
       </div>
     </header>
@@ -619,6 +663,7 @@
       <div class="dock-inner">
         <label class="searchbox" for="search"><span>⌕</span><input id="search" type="search" placeholder="Search motifs, materials, communities, dance, stone, mirror, ikat…" autocomplete="off" /></label>
         <div class="dock-actions">
+          <span class="dock-count" id="dockCount" aria-live="polite"></span>
           <button class="mini-btn active" id="showAll" type="button">Show all</button>
           <button class="mini-btn" id="randomStyle" type="button">Random style</button>
           <button class="mini-btn" id="copyCollection" type="button">Copy collection brief</button>
@@ -657,7 +702,13 @@
 
   <dialog id="styleModal" aria-labelledby="modalTitle">
     <div class="modal-grid">
-      <div class="modal-art"><img id="modalImage" alt="" /></div>
+      <div class="modal-art"><img id="modalImage" alt="" />
+        <div class="modal-nav">
+          <button type="button" id="modalPrev" aria-label="Previous exhibit">← Prev</button>
+          <span class="modal-count" id="modalCount"></span>
+          <button type="button" id="modalNext" aria-label="Next exhibit">Next →</button>
+        </div>
+      </div>
       <div class="modal-content">
         <button class="close-btn" id="closeModal" type="button">Close ×</button>
         <div class="meta" id="modalCategory"></div>
@@ -699,6 +750,9 @@
     let activeModalItem = null;
 
     const normalize = value => String(value || '').toLowerCase();
+    const stemOf = item => String(item.image || '').split('/').pop().replace(/\.(png|webp)$/i, '');
+    const thumbOf = item => `images/thumb/${stemOf(item)}.webp`;
+    const fullOf = item => `images/full/${stemOf(item)}.webp`;
     const categories = () => [...new Set(DATA.map(item => item.category))];
     const slug = value => normalize(value).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const escapeHTML = value => String(value || '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
@@ -758,10 +812,15 @@
       badge.className = 'badge';
       badge.innerHTML = `<span>${escapeHTML(item.category)}</span><em>#${String(item.id).padStart(2, '0')}</em>`;
       const img = document.createElement('img');
-      img.src = item.image;
+      img.src = thumbOf(item);
+      img.srcset = `${thumbOf(item)} 620w, ${fullOf(item)} 1400w`;
+      img.sizes = '(max-width: 620px) 92vw, (max-width: 1080px) 46vw, 32vw';
+      img.width = 620;
+      img.height = 775;
       img.alt = item.name;
       img.loading = 'lazy';
       img.decoding = 'async';
+      img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
       img.onerror = () => { img.style.display = 'none'; };
       art.append(badge, img);
 
@@ -800,6 +859,8 @@
       resultsMeta.textContent = matching.length === DATA.length
         ? `Showing all ${DATA.length} styles across ${categories().length} gallery wings`
         : `Showing ${matching.length} matching style${matching.length === 1 ? '' : 's'}`;
+      const dockCount = document.getElementById('dockCount');
+      if (dockCount) dockCount.innerHTML = `<strong>${matching.length}</strong> of ${DATA.length} exhibits`;
 
       categories().forEach(category => {
         const items = DATA.filter(item => item.category === category && itemMatches(item));
@@ -817,7 +878,7 @@
               <p>${escapeHTML(CATEGORY_COPY[category] || 'A curated set of Gujarati visual traditions and reusable design prompts.')}</p>
             </div>
             <div class="signature">
-              <img src="${escapeHTML(first.image)}" alt="${escapeHTML(first.name)}" loading="lazy" decoding="async" />
+              <img src="${thumbOf(first)}" width="620" height="775" alt="${escapeHTML(first.name)}" loading="lazy" decoding="async" />
               <div class="signature-label">Signature exhibit: ${escapeHTML(first.name)}</div>
             </div>
           </div>
@@ -842,10 +903,23 @@
       document.querySelectorAll('.style-card').forEach(card => revealObserver.observe(card));
     }
 
-    function openModal(item) {
+    function visibleOrder() {
+      const list = [];
+      categories().forEach(category => {
+        DATA.filter(item => item.category === category && itemMatches(item)).forEach(item => list.push(item));
+      });
+      return list;
+    }
+
+    function openModal(item, { hash = true } = {}) {
+      if (!item) return;
       activeModalItem = item;
-      document.getElementById('modalImage').src = item.image;
-      document.getElementById('modalImage').alt = item.name;
+      const art = document.getElementById('modalImage');
+      art.src = fullOf(item);
+      art.width = 1400;
+      art.height = 1750;
+      art.decoding = 'async';
+      art.alt = item.name;
       document.getElementById('modalCategory').textContent = `${item.category} · exhibit #${String(item.id).padStart(2, '0')}`;
       document.getElementById('modalTitle').textContent = item.name;
       document.getElementById('modalDesc').textContent = item.desc;
@@ -860,7 +934,25 @@
         button.addEventListener('click', () => openModal(candidate));
         relatedRoot.appendChild(button);
       });
+
+      const list = visibleOrder();
+      const at = list.findIndex(candidate => candidate.id === item.id);
+      const count = document.getElementById('modalCount');
+      count.textContent = at >= 0 ? `${at + 1} / ${list.length}` : '';
+      [at - 1, at + 1].forEach(offset => {
+        const neighbour = list[(offset + list.length) % list.length];
+        if (neighbour && neighbour.id !== item.id) new Image().src = fullOf(neighbour);
+      });
+
+      if (hash) history.replaceState(null, '', `#style-${item.id}`);
       if (!modal.open) modal.showModal();
+    }
+
+    function stepModal(direction) {
+      const list = visibleOrder();
+      if (!list.length || !activeModalItem) return;
+      const at = list.findIndex(candidate => candidate.id === activeModalItem.id);
+      openModal(list[(at + direction + list.length) % list.length]);
     }
 
     function randomItem() {
@@ -934,12 +1026,32 @@
     document.getElementById('modalCopy').addEventListener('click', () => activeModalItem && copyText(activeModalItem.prompt, 'Prompt copied'));
     document.getElementById('modalUse').addEventListener('click', () => activeModalItem && copyText(`Create a dramatic design using ${activeModalItem.name} from Gujarat as the primary visual language. ${activeModalItem.prompt}`, 'Style brief copied'));
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+    document.getElementById('modalPrev').addEventListener('click', () => stepModal(-1));
+    document.getElementById('modalNext').addEventListener('click', () => stepModal(1));
+    modal.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') { event.preventDefault(); stepModal(1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); stepModal(-1); }
+    });
+    modal.addEventListener('close', () => {
+      if (location.hash.startsWith('#style-')) history.replaceState(null, '', location.pathname + location.search);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && !modal.open && document.activeElement !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
 
     fetch('data/styles.json')
       .then(response => response.json())
       .then(data => {
         DATA = data;
         renderSections();
+        const fromHash = location.hash.match(/^#style-(\d+)$/);
+        if (fromHash) {
+          const item = DATA.find(candidate => String(candidate.id) === fromHash[1]);
+          if (item) setTimeout(() => openModal(item, { hash: false }), 0);
+        }
       })
       .catch(error => {
         console.error(error);
