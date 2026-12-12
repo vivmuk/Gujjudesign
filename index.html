@@ -583,7 +583,13 @@
     .searchbox:focus-within { border-color: rgba(241,185,79,.55); box-shadow: 0 0 0 3px rgba(241,185,79,.12); }
     .dock-count { color: var(--dim); font-size: 12px; font-weight: 800; white-space: nowrap; }
     .dock-count strong { color: var(--gold); }
+    dialog { overflow-y: auto; overscroll-behavior: contain; }
     .modal-art { position: relative; }
+    @media (max-height: 780px) {
+      .modal-grid { grid-template-columns: 1fr; min-height: 0; }
+      .modal-art { min-height: 240px; max-height: 44vh; }
+      .modal-content h2 { font-size: clamp(30px, 6vw, 52px); }
+    }
     .modal-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between;
       align-items: center; gap: 10px; padding: 14px; z-index: 3;
       background: linear-gradient(0deg, rgba(0,0,0,.72), transparent); }
